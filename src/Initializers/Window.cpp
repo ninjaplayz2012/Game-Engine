@@ -2,6 +2,7 @@
 
 void OpenGLWindow::CreateWindow(int Width, int Height, const char *Title, GLFWmonitor *Monitor, GLFWwindow *Share) {
     Window = glfwCreateWindow(Width, Height, Title, Monitor, Share);
+    ScreenSize = {0, 0, Width, Height};
 
     glfwMakeContextCurrent(Window);
 }
@@ -9,6 +10,10 @@ void OpenGLWindow::CreateWindow(int Width, int Height, const char *Title, GLFWmo
 void OpenGLWindow::SetColor(GLfloat Red, GLfloat Green, GLfloat Blue, GLfloat Alpha) {
     glClearColor(Red, Green, Blue, Alpha);
     glClear(GL_COLOR_BUFFER_BIT);
+}
+
+void OpenGLWindow::SwapBuffers() {
+    glfwSwapBuffers(Window);
 }
 
 void OpenGLWindow::DestroyWindow() {

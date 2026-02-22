@@ -1,6 +1,6 @@
 #include "Headers/Window.h"
 
-void OpenGLWindow::CreateWindow(int Width, int Height, const char *Title, GLFWmonitor *Monitor, GLFWwindow *Share) {
+void OpenGLWindow::CreateWindow(unsigned int Width, unsigned int Height, const char *Title, GLFWmonitor *Monitor, GLFWwindow *Share) {
     Window = glfwCreateWindow(Width, Height, Title, Monitor, Share);
     ScreenSize = {0, 0, Width, Height};
 

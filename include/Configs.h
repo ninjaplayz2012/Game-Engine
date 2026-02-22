@@ -10,3 +10,4 @@
 #include <math.h>
 
 #include "Headers/Window.h"
+#include "Headers/Object.h"

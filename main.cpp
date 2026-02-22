@@ -9,14 +9,37 @@ int main() {
 
     OpenGLWindow Window;
     Window.CreateWindow(800, 600, "Test", NULL, NULL);
-    
-    while (!glfwWindowShouldClose(Window.Window)) {
-        Window.SetColor(0.5f, 0.5f, 0.25f, 1.0f);
-        Window.SwapBuffers();
 
+    auto [x, y, Width, Height] = Window.ScreenSize;
+
+    gladLoadGLLoader((GLADloadproc)glfwGetProcAddress);
+    glViewport(x, y, Width, Height);
+
+    std::vector<Vector2d> Vertices = {
+        Vector2d(-0.5, -0.5),
+        Vector2d( 0.5, -0.5),
+        Vector2d( 0.5,  0.5),
+        Vector2d(-0.5,  0.5)
+    };
+    
+    GLuint Indices[] = {
+        0, 1, 2,
+        0, 2, 3 
+    };
+    
+    Object2d Square(&Vertices);
+    Square.DrawObject(Indices, 6, "src/Shaders/DefaultFragmentShader.frag", "src/Shaders/DefaultVertexShader.vert");
+
+    while (!glfwWindowShouldClose(Window.Window)) {
+        Window.SetColor(0.25f, 0.25f, 0.25f, 1.0f);
+        
+        Square.Update(GL_TRIANGLES, 6);
+        
+        Window.SwapBuffers();
         glfwPollEvents();
     }
 
+    Square.DestroyObject();
     Window.DestroyWindow();
     glfwTerminate();
     
@@ -24,6 +47,7 @@ int main() {
 }
 
 /*
+
 To run use this function:
 
 function BuildOpenGL {

@@ -1,0 +1,25 @@
+#ifndef TEXTURE_CLASS_H
+#define TEXTURE_CLASS_H
+
+#include <glad/glad.h>
+#include <stb/stb_image.h>
+
+class Texture {
+    public:
+        GLuint ID;
+        unsigned char *Bytes;
+        int ImgWidth, ImgHeight, NumberColorChannels;
+
+        Texture(GLenum TextureType, GLenum TexturePosition, char *Path, const int DesiredChannels, bool FlipVertically);
+        
+        void SetParameteri(GLenum TextureType, GLenum Parameter, GLint Value);
+        void SetParameterfv(GLenum TextureType, GLenum Parameter, GLfloat *Value);
+
+        void GenImage2d(GLenum TextureType, GLint Level, GLint InternalColorType, GLint Border, GLenum ColorType);
+
+        void Bind(GLenum TextureType);
+        void UnBind();
+        void Delete();
+};
+
+#endif

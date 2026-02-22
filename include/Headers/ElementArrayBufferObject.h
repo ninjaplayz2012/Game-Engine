@@ -1,0 +1,19 @@
+#ifndef EBO_CLASS_H
+#define EBO_CLASS_H
+
+#include <glad/glad.h>
+
+class ElementArrayBufferObject {
+    public:
+        GLuint ID;
+
+        ElementArrayBufferObject(GLuint *Indicies, GLsizeiptr Size);
+        ElementArrayBufferObject() = default;
+
+        void Create(GLuint *Indicies, GLsizeiptr Size);
+        void Bind();
+        void Unbind();
+        void Delete();
+};
+
+#endif

@@ -7,6 +7,7 @@
 #include <fstream>
 #include <sstream>
 #include <cerrno>
+#include <format>
 
 std::string GetFileContents(const char *FileName);
 

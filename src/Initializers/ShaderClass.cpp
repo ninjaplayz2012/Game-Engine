@@ -65,13 +65,13 @@ void Shader::Create(const char *VertexFile, const char *FragmentFile) {
     if (!ok) {
         char log[512]; 
         glGetShaderInfoLog(VertexShader, 512, nullptr, log); // Retrieves error information (max 512 char, and writing to log string, with a ptr that will point to the size of the log)
-        fprintf(stderr, "Vertex Shader compile error:\n%s\n", log);
+        std::cerr << std::format("Shader compile error in '{}':\n{}\n", VertexFile, log);
     }
     
     glGetShaderiv(FragmentShader, GL_COMPILE_STATUS, &ok);
     if (!ok) {
         char log[512]; glGetShaderInfoLog(FragmentShader, 512, nullptr, log);
-        fprintf(stderr, "Fragment Shader compile error:\n%s\n", log);
+        std::cerr << std::format("Shader compile error in '{}':\n{}\n", FragmentFile, log);
     }
     
     ID = glCreateProgram();

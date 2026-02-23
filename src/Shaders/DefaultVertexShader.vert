@@ -9,9 +9,10 @@ layout (location = 0) in vec3 aPos;
 
 // uniform float Scale;
 // uniform vec3 Tween;
+uniform float uAspect;
 
 void main() {
-    gl_Position = vec4(aPos, 1);
+    gl_Position = vec4(aPos.x / uAspect, aPos.yz, 1);
     // if (Scale != 0.0) {
     //     gl_Position = vec4((aPos + Tween.xyz) * Scale, 1.0);
     // } else {

@@ -35,7 +35,7 @@ void Object2d::DrawObject(GLuint *Indices, int IndexSize, const char* VertexShad
 }
 
 void Object2d::DrawObject() {
-    DrawObject(nullptr, 0, "src/Shaders/DefaultFragmentShader.frag", "src/Shaders/DefaultVertexShader.vert");
+    DrawObject(nullptr, 0, "src/Shaders/DefaultVertexShader.vert", "src/Shaders/DefaultFragmentShader.frag");
 }
 
 void Object2d::Update(GLenum DrawType, int IndexSize) {

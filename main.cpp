@@ -28,7 +28,7 @@ int main() {
     };
     
     Object2d Square(&Vertices);
-    Square.DrawObject(Indices, 6, "src/Shaders/DefaultFragmentShader.frag", "src/Shaders/DefaultVertexShader.vert");
+    Square.DrawObject(Indices, 6, "src/Shaders/DefaultVertexShader.vert", "src/Shaders/DefaultFragmentShader.frag");
 
     while (!glfwWindowShouldClose(Window.Window)) {
         Window.SetColor(0.25f, 0.25f, 0.25f, 1.0f);

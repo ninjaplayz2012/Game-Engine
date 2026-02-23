@@ -59,7 +59,21 @@ void Shader::Create(const char *VertexFile, const char *FragmentFile) {
     GLuint FragmentShader = glCreateShader(GL_FRAGMENT_SHADER);
     glShaderSource(FragmentShader, 1, &FragmentSource, NULL);
     glCompileShader(FragmentShader);
-
+    
+    GLint ok; 
+    glGetShaderiv(VertexShader, GL_COMPILE_STATUS, &ok); // Checks if the shader failed to compile
+    if (!ok) {
+        char log[512]; 
+        glGetShaderInfoLog(VertexShader, 512, nullptr, log); // Retrieves error information (max 512 char, and writing to log string, with a ptr that will point to the size of the log)
+        fprintf(stderr, "Vertex Shader compile error:\n%s\n", log);
+    }
+    
+    glGetShaderiv(FragmentShader, GL_COMPILE_STATUS, &ok);
+    if (!ok) {
+        char log[512]; glGetShaderInfoLog(FragmentShader, 512, nullptr, log);
+        fprintf(stderr, "Fragment Shader compile error:\n%s\n", log);
+    }
+    
     ID = glCreateProgram();
     
     glAttachShader(ID, VertexShader);

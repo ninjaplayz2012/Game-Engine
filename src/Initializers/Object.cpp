@@ -38,7 +38,7 @@ void Object2d::DrawObject(GLuint *Indices, int IndexSize, const char* VertexShad
     
     VAO.Bind();
     VBO.Create(VertexArray.data(), VertexArray.size() * sizeof(GLfloat));
-    EBO.Create(Indices, IndexSize * sizeof(GLuint));
+    if (Indices && IndexSize) EBO.Create(Indices, IndexSize * sizeof(GLuint));
     
     GLint uOffsetId = glGetUniformLocation(ShaderProgram.ID, "uOffset");
     UniformIds.emplace_back(uOffsetId, [this](GLint Location) {glUniform3f(Location, Position.x, Position.y, 0.0f);});
@@ -64,7 +64,7 @@ void Object2d::LinkAttrib(GLuint Layout, GLuint NumberComponents, GLenum Type, G
 void Object2d::Unbind() {
     VAO.Unbind();
     VBO.Unbind();
-    EBO.Unbind();
+    if (EBO.Id) EBO.Unbind();
 }
 
 void Object2d::DrawObject() {
@@ -103,5 +103,5 @@ void Object2d::Render() {
 void Object2d::DestroyObject() {
     VAO.Delete();
     VBO.Delete();
-    EBO.Delete();
+    if (EBO.Id) EBO.Delete();
 }

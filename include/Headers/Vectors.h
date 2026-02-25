@@ -3,13 +3,30 @@
 
 #define _USE_MATH_DEFINES
 #include <math.h>
-
+#include <format>
 struct Vector2d {
-    double x;
-    double y;
+    float x = 0.0f;
+    float y = 0.0f;
+    
+    // Color mapping
+    float r = 0.0f;
+    float g = 0.0f;
+    float b = 0.0f;
+    float a = 0.0f;
+    bool HasColor = false;
+    
+    // TextureMapping
+    float TexX = 0.0f;
+    float TexY = 0.0f;
+    bool HasTex = false;
+    
+    Vector2d(float x, float y, float TexX, float TexY) : x(x), y(y), TexX(TexX), TexY(TexY), HasTex(true), HasColor(false) {}
 
-    Vector2d(double x, double y) : x(x), y(y) {}
-    Vector2d() : x(0.0), y(0.0) {}
+    Vector2d(float x, float y, float r, float g, float b, float a) : x(x), y(y), r(r), g(g), b(b), a(a), HasColor(true), HasTex(false) {}
+
+    Vector2d(float x, float y) : x(x), y(y), HasColor(false), HasTex(false) {}
+
+    Vector2d() = default;
 
     double Magnitude() const {
         return sqrt((x * x) + (y * y));
@@ -33,6 +50,14 @@ struct Vector2d {
 
     Vector2d operator/(const Vector2d &OtherVector) const {
         return Vector2d(x / OtherVector.x, y / OtherVector.y);
+    }
+    
+    Vector2d operator*(const double &Number) const {
+        return Vector2d(x / Number, y / Number);
+    }
+
+    Vector2d operator/(const double &Number) const {
+        return Vector2d(x / Number, y / Number);
     }
     
     Vector2d& operator+=(const Vector2d &OtherVector) {
@@ -140,7 +165,7 @@ struct Vector3d : Vector2d {
     Vector3d& operator*=(const double &Number) {
         x *= Number;
         y *= Number;
-        y *= Number;
+        z *= Number;
         return *this;
     }
 

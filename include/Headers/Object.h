@@ -5,6 +5,11 @@
 #include <GLFW/glfw3.h>
 #include <vector>
 #include <array>
+#include <unordered_map>
+#include <functional>
+#include <variant>
+#include <optional>
+
 #include "Vectors.h"
 #include "Headers/VertexArrayObject.h"
 #include "Headers/VertexBufferObject.h"
@@ -12,6 +17,17 @@
 #include "Headers/TextureClass.h"
 #include "Headers/ShaderClass.h"
 
+struct Uniform {
+    GLint location;
+    std::function<void(GLint)> setter;
+    
+    Uniform(GLint location, std::function<void(GLint)> setter) : location(location), setter(setter) {}
+    Uniform() = default;
+
+    void Set() const {
+        setter(location);
+    }
+};
 class Object2d {
     public:
         Vector2d Position;
@@ -27,8 +43,15 @@ class Object2d {
 
         void DrawObject(GLuint *Indices, int IndexSize, const char* VertexShader, const char* FragmentShader);
         void DrawObject();
+        void LinkAttrib(GLuint Layout, GLuint NumberComponents, GLenum Type, GLsizeiptr Stride, void *Offset);
+        void Unbind();
         void Update(GLuint DrawType, int IndexSize);
+        void SetUniform(const char *Name, std::function<void(GLint)> setter);
+        void Render();
         void DestroyObject();
+    private:
+        std::vector<Uniform> UniformIds = {};
+        
 };
 
 class Object3d {

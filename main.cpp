@@ -20,30 +20,35 @@ int main() {
     glViewport(x, y, Width, Height);
 
     std::vector<Vector2d> Vertices = {
-        // Coordinates                                   | Colors
-        Vector2d(-0.50f, -0.5f * float(sqrt(3)) / 3,      0.00f, 0.60f, 0.50f, 1.00f),
-        Vector2d( 0.50f, -0.5f * float(sqrt(3)) / 3,      0.00f, 0.60f, 0.50f, 1.00f),
-        Vector2d( 0.00f,  0.5f * float(sqrt(3)) * 2 / 3,  0.00f, 0.90f, 0.75f, 1.00f),
-        Vector2d(-0.25f,  0.5f * float(sqrt(3)) / 6,      0.30f, 0.70f, 0.50f, 1.00f),
-        Vector2d( 0.25f,  0.5f * float(sqrt(3)) / 6,      0.30f, 0.70f, 0.50f, 1.00f),
-        Vector2d( 0.00f, -0.5f * float(sqrt(3)) / 3,      0.00f, 0.60f, 0.50f, 1.00f)
+        // Coordinates        | Texture Coordinates
+        Vector2d(-0.5f, -0.5f, 0.00f,  0.00f),
+        Vector2d(-0.5f,  0.5f, 0.00f,  1.00f),
+        Vector2d( 0.5f,  0.5f, 1.00f,  1.00f),
+        Vector2d( 0.5f, -0.5f, 1.00f,  0.00f)
     };
     
     GLuint Indices[] = {
-        0, 3, 5,
-        3, 2, 4,
-        5, 4, 1,
+        0, 2, 1,
+        0, 3, 2
     };
     
     double Time = glfwGetTime();
     double Value = abs(sinf(Time));
     
+    // Create Square
     Object2d Square(&Vertices);
-    Square.DrawObject(Indices, 9, "src/Shaders/Colors/VertexColorVertexShader.vert", "src/Shaders/Colors/VertexColorFragmentShader.frag");
+    Square.DrawObject(Indices, 6, "src/Shaders/Textures/TextureVetexShader.vert", "src/Shaders/Textures/TextureFragmentShader.frag");
+    Square.CreateTexture((char *)"Resources/Textures/File.png");
+    
+    // Link attribs
+    Square.LinkAttrib(0, 3, GL_FLOAT, 5 * sizeof(float), (void*)0);
+    Square.LinkAttrib(1, 2, GL_FLOAT, 5 * sizeof(float), (void*)(3 * sizeof(float)));
+    
+    // Set uniforms
     Square.SetUniform("uAspect", [Aspect](GLint loc) {glUniform1f(loc, Aspect);});
-    Square.LinkAttrib(0, 3, GL_FLOAT, 7 * sizeof(float), (void*)0);
-    Square.LinkAttrib(1, 4, GL_FLOAT, 7 * sizeof(float), (void*)(3 * sizeof(float)));
     Square.SetUniform("uScale", [&Value](GLint loc){glUniform1f(loc, Value);});
+    Square.SetUniform("Tex0", [](GLint loc){glUniform1i(loc, 0);});
+    
     Square.Unbind();
     
     while (!glfwWindowShouldClose(Window.Window)) {
@@ -52,7 +57,7 @@ int main() {
         Time = glfwGetTime();
         Value = abs(sinf(Time));
         
-        Square.Update(GL_TRIANGLES, 9);
+        Square.Update(GL_TRIANGLES, 6);
         Square.Render();
         
         Window.SwapBuffers();

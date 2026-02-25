@@ -38,11 +38,13 @@ class Object2d {
         std::vector<GLfloat> VertexArray;
         GLuint *Indices;
         Shader ShaderProgram;
+        Texture Texture0;
 
         Object2d(std::vector<Vector2d> *Vertices) : Vertices(Vertices) {}
 
         void DrawObject(GLuint *Indices, int IndexSize, const char* VertexShader, const char* FragmentShader);
         void DrawObject();
+        void CreateTexture(char* FilePath);
         void LinkAttrib(GLuint Layout, GLuint NumberComponents, GLenum Type, GLsizeiptr Stride, void *Offset);
         void Unbind();
         void Update(GLuint DrawType, int IndexSize);

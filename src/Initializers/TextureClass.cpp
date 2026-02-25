@@ -6,6 +6,18 @@ Texture::Texture(GLenum TextureType, GLenum TexturePosition, char *Path, const i
     
     glGenTextures(1, &ID);
     glActiveTexture(TexturePosition);
+    
+    Created = true;
+}
+
+void Texture::Create(GLenum TextureType, GLenum TexturePosition, char *Path, const int DesiredChannels, bool FlipVertically) {
+    stbi_set_flip_vertically_on_load(FlipVertically);
+    Bytes = stbi_load(Path, &ImgWidth, &ImgHeight, &NumberColorChannels, DesiredChannels);
+    
+    glGenTextures(1, &ID);
+    glActiveTexture(TexturePosition);
+    
+    Created = true;
 }
 
 void Texture::SetParameteri(GLenum TextureType, GLenum Parameter, GLint Value) {

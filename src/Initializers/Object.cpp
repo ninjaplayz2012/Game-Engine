@@ -44,6 +44,19 @@ void Object2d::DrawObject(GLuint *Indices, int IndexSize, const char* VertexShad
     UniformIds.emplace_back(uOffsetId, [this](GLint Location) {glUniform3f(Location, Position.x, Position.y, 0.0f);});
 }
 
+void Object2d::CreateTexture(char* FilePath) {
+    Texture0.Create(GL_TEXTURE_2D, GL_TEXTURE0, FilePath, 0, true);
+    Texture0.Bind(GL_TEXTURE_2D);
+
+    Texture0.SetParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+    Texture0.SetParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+    Texture0.SetParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
+
+    Texture0.GenImage2d(GL_TEXTURE_2D, 0, GL_RGBA, 0, GL_RGBA);
+
+    Texture0.UnBind();
+}
+
 void Object2d::LinkAttrib(GLuint Layout, GLuint NumberComponents, GLenum Type, GLsizeiptr Stride, void *Offset) {
     VAO.LinkAttrib(VBO, Layout, NumberComponents, Type, Stride, Offset);
 }
@@ -64,6 +77,10 @@ void Object2d::Update(GLenum DrawType, int IndexSize) {
     
     for (Uniform &Uni: UniformIds) {
         Uni.Set();
+    }
+    
+    if (Texture0.Created) {
+        Texture0.Bind(GL_TEXTURE_2D);
     }
     
     if (EBO.ID) {

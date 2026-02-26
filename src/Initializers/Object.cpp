@@ -103,5 +103,5 @@ void Object2d::Render() {
 void Object2d::DestroyObject() {
     VAO.Delete();
     VBO.Delete();
-    EBO.Delete();
+    if (EBO.ID) EBO.Delete();
 }

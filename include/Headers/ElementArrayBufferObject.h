@@ -5,7 +5,7 @@
 
 class ElementArrayBufferObject {
     public:
-        GLuint ID;
+        GLuint ID = 0;
 
         ElementArrayBufferObject(GLuint *Indicies, GLsizeiptr Size);
         ElementArrayBufferObject() = default;

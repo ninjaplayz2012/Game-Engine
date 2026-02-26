@@ -53,7 +53,7 @@ struct Vector2d {
     }
     
     Vector2d operator*(const double &Number) const {
-        return Vector2d(x / Number, y / Number);
+        return Vector2d(x * Number, y * Number);
     }
 
     Vector2d operator/(const double &Number) const {

@@ -6,13 +6,13 @@ void Object2d::DrawObject(GLuint *Indices, int IndexSize, const char* VertexShad
     Position = Vector2d(0.0, 0.0);
     int Size = Vertices->size();
     
-    int FloatsPerVertex = 3;
-    if (Vertices->size() > 0) {
-        if ((*Vertices)[0].HasColor) FloatsPerVertex += 4;
-        if ((*Vertices)[0].HasTex)   FloatsPerVertex += 2;
+    int totalFloats = 0;
+    for (Vector2d& v : *Vertices) {
+        totalFloats += 3;
+        if (v.HasColor) totalFloats += 4;
+        if (v.HasTex)   totalFloats += 2;
     }
-
-    VertexArray.resize(Size * FloatsPerVertex);
+    VertexArray.resize(totalFloats);
     
     int i = 0;
 

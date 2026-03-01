@@ -1,11 +1,20 @@
 #include "Configs.h"
 
+static constexpr float Size = 0.25f;
+static constexpr float BottomPos = -1.0f;
+static constexpr float TopPos = 1.0f;
+static constexpr float LeftPos = -1.0f;
+static constexpr float RightPos = 1.0f;
+static constexpr double Restitution = 0.75;
 
-const float BottomPos = -0.9;
-const float TopPos = 0.9;
-const float LeftPos = -0.9;
-const float RightPos = 0.9;
-
+Vector2d GetMouseInWorld(GLFWwindow* Win, int WinWidth, int WinHeight) {
+    double mx, my;
+    glfwGetCursorPos(Win, &mx, &my);
+    // Convert from pixel space to -1..1 NDC
+    double x =  (mx / WinWidth)  * 2.0 - 1.0;
+    double y = -((my / WinHeight) * 2.0 - 1.0); // flip Y
+    return Vector2d(x, y);
+}
 
 int main() {
     if (!glfwInit()) return -1;
@@ -33,67 +42,97 @@ int main() {
 
     std::vector<Vector2d> Vertices = {};
    
-    Vertices.emplace_back(0.0f, 0.0f);
-   
+    Vertices.emplace_back(0.0f, 0.0f, 0.5f, 0.5f);
+    
     for (int i = 0; i <= 50; i++) {
         double X = cosf((i / (double)50) * 2 * M_PI);
         double Y = sinf((i / (double)50) * 2 * M_PI);
-        Vertices.emplace_back(X / 4, Y / 4);
+        Vertices.emplace_back(X, Y, (X + 1) / 2, (Y + 1) / 2);
     }
    
+    double Radius = (Vertices[1] - Vertices[0]).Magnitude() * Size;
     double Time = glfwGetTime();
     double Value = abs(sinf(Time));
 
-
     // Create Circle
     Object2d Square(&Vertices);
-    Square.DrawObject(nullptr, 0, "src/Shaders/DefaultVertexShader.vert", "src/Shaders/Colors/CustomColorFragmentShader.frag");
+    Square.CreateTexture((char *)"Resources/Textures/File.png");
+    Square.DrawObject(nullptr, 0, "src/Shaders/Textures/TextureVertexShader.vert", "src/Shaders/Textures/TextureFragmentShader.frag");
    
     // Link attribs
-    Square.LinkAttrib(0, 3, GL_FLOAT, 3 * sizeof(float), (void*)0);
+    Square.LinkAttrib(0, 3, GL_FLOAT, 5 * sizeof(float), (void*)0);
+    Square.LinkAttrib(1, 2, GL_FLOAT, 5 * sizeof(float), (void*)(3 * sizeof(float)));
    
     // Set uniforms
     Square.SetUniform("uAspect", [Aspect](GLint loc) {glUniform1f(loc, Aspect);});
-    Square.SetUniform("uScale", [&Value](GLint loc){glUniform1f(loc, 0.5);});
-    Square.SetUniform("uConstantColor", [&Value](GLint loc){glUniform4f(loc, Value, Value, Value, 1.0f);});
+    Square.SetUniform("uScale", [&Value](GLint loc){glUniform1f(loc, Size);});
+    Square.SetUniform("tex0", [](GLint loc){glUniform1i(loc, 0);});
    
     Square.Unbind();
    
-    Vector2d Velocity(-0.25, -0.5);
-
-
-    double PreviousTime = glfwGetTime();
+    Vector2d Velocity(0, 0);
+    Vector2d Acceleration(0, -1);
+    
+    double Start = glfwGetTime();
+    double PreviousTime = Start;
     double DeltaTime;
+    double FPS;
+    
+    bool MouseHeldDown;
+    Vector2d MouseVelocity;
+    Vector2d PreviousMousePos = GetMouseInWorld(Window.Window, Width, Height);
+    Vector2d MousePos;
+    
     while (!glfwWindowShouldClose(Window.Window)) {
         Window.SetColor(0.25f, 0.25f, 0.25f, 1.0f);
        
         Time = glfwGetTime();
         DeltaTime = Time - PreviousTime;
+        FPS = 1 / DeltaTime;
+        
+        Velocity += Acceleration * DeltaTime;
+        
         PreviousTime = Time;
         Value = abs(sinf(Time));
-
-
-        Square.Update(GL_TRIANGLE_FAN, 0);
-        Square.Position += Velocity * DeltaTime;
-
-
-        if (Square.Position.y  < BottomPos) {
-            Square.Position.y -= Square.Position.y - BottomPos;
-            Velocity.y = -Velocity.y;
-        } else if (Square.Position.y > TopPos) {
-            Square.Position.y -= Square.Position.y - TopPos;
-            Velocity.y = -Velocity.y;
-        } else if (Square.Position.x < LeftPos) {
-            Square.Position.x -= Square.Position.x - LeftPos;
-            Velocity.x = -Velocity.x;
-        } else if (Square.Position.x > RightPos) {
-            Square.Position.x -= Square.Position.x - RightPos;
-            Velocity.x = -Velocity.x;
+        
+        MousePos = GetMouseInWorld(Window.Window, Width, Height);
+        
+        if (glfwGetMouseButton(Window.Window, GLFW_MOUSE_BUTTON_LEFT) == GLFW_PRESS) {
+            Square.Position = MousePos;
+            MouseHeldDown = true;
         }
-
-
+        else {
+            if (MouseHeldDown) {
+                MouseVelocity = MousePos - PreviousMousePos;
+                Velocity = MouseVelocity * FPS;
+                
+                MouseHeldDown = false;
+            }
+            
+            Square.Position += Velocity * DeltaTime;
+        }
+        
+        PreviousMousePos = MousePos;
+        
+        if (Square.Position.y - Radius < BottomPos) {
+            Square.Position.y = BottomPos + Radius;
+            Velocity.y = -Velocity.y * Restitution;
+        } else if (Square.Position.y + Radius > TopPos) {
+            Square.Position.y = TopPos - Radius;
+            Velocity.y = -Velocity.y * Restitution;
+        } else if (Square.Position.x - Radius < LeftPos) {
+            Square.Position.x = LeftPos + Radius;
+            Velocity.x = -Velocity.x * Restitution;
+        } else if (Square.Position.x + Radius > RightPos) {
+            Square.Position.x = RightPos - Radius;
+            Velocity.x = -Velocity.x * Restitution;
+        }
+        
+        Square.Update(GL_TRIANGLE_FAN, 0);
         Square.Render();
-       
+        
+        std::cout << "Velocity: " << Velocity.x << ", " << Velocity.y << ", " << Time - Start << "\n";
+        
         Window.SwapBuffers();
         glfwPollEvents();
     }

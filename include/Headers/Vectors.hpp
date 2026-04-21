@@ -95,6 +95,7 @@ struct Vector2d {
         y /= Number;
         return *this;
     }
+    
 };
 
 struct Vector3d : Vector2d {

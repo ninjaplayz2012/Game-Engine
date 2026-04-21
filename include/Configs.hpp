@@ -8,5 +8,7 @@
 #define _USE_MATH_DEFINES
 #include <math.h>
 
-#include "Headers/Window.h"
-#include "Headers/Object.h"
+#include "Headers/Window.hpp"
+#include "Headers/Object.hpp"
+#include "Headers/Mouse.hpp"
+#include "Headers/Helpers.hpp"

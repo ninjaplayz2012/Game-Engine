@@ -1,8 +1,8 @@
-#include "Headers/Object.h"
+#include "Headers/Object.hpp"
 
 void Object2d::DrawObject(GLuint *Indices, int IndexSize, const char* VertexShader, const char* FragmentShader) {
     this->Indices = Indices;
-
+    
     Position = Vector2d(0.0, 0.0);
     int Size = Vertices->size();
     

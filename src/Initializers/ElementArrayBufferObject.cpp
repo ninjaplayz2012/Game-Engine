@@ -1,4 +1,4 @@
-#include "Headers/ElementArrayBufferObject.h"
+#include "Headers/ElementArrayBufferObject.hpp"
 
 ElementArrayBufferObject::ElementArrayBufferObject(GLuint *Indicies, GLsizeiptr Size) {
     glGenBuffers(1, &ID);

@@ -1,0 +1,62 @@
+[
+{
+  "directory": "E:/Coding/Cs/C++/Projects/Game-Engine/build",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DGLFW_INCLUDE_NONE @CMakeFiles/MainApp.dir/includes_CXX.rsp -g -std=gnu++20 -o CMakeFiles\\MainApp.dir\\main.cpp.obj -c E:\\Coding\\Cs\\C++\\Projects\\Game-Engine\\main.cpp",
+  "file": "E:/Coding/Cs/C++/Projects/Game-Engine/main.cpp",
+  "output": "CMakeFiles/MainApp.dir/main.cpp.obj"
+},
+{
+  "directory": "E:/Coding/Cs/C++/Projects/Game-Engine/build",
+  "command": "C:\\msys64\\ucrt64\\bin\\gcc.exe -DGLFW_INCLUDE_NONE @CMakeFiles/MainApp.dir/includes_C.rsp -g -o CMakeFiles\\MainApp.dir\\glad.c.obj -c E:\\Coding\\Cs\\C++\\Projects\\Game-Engine\\glad.c",
+  "file": "E:/Coding/Cs/C++/Projects/Game-Engine/glad.c",
+  "output": "CMakeFiles/MainApp.dir/glad.c.obj"
+},
+{
+  "directory": "E:/Coding/Cs/C++/Projects/Game-Engine/build",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DGLFW_INCLUDE_NONE @CMakeFiles/MainApp.dir/includes_CXX.rsp -g -std=gnu++20 -o CMakeFiles\\MainApp.dir\\src\\Initializers\\ElementArrayBufferObject.cpp.obj -c E:\\Coding\\Cs\\C++\\Projects\\Game-Engine\\src\\Initializers\\ElementArrayBufferObject.cpp",
+  "file": "E:/Coding/Cs/C++/Projects/Game-Engine/src/Initializers/ElementArrayBufferObject.cpp",
+  "output": "CMakeFiles/MainApp.dir/src/Initializers/ElementArrayBufferObject.cpp.obj"
+},
+{
+  "directory": "E:/Coding/Cs/C++/Projects/Game-Engine/build",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DGLFW_INCLUDE_NONE @CMakeFiles/MainApp.dir/includes_CXX.rsp -g -std=gnu++20 -o CMakeFiles\\MainApp.dir\\src\\Initializers\\Object.cpp.obj -c E:\\Coding\\Cs\\C++\\Projects\\Game-Engine\\src\\Initializers\\Object.cpp",
+  "file": "E:/Coding/Cs/C++/Projects/Game-Engine/src/Initializers/Object.cpp",
+  "output": "CMakeFiles/MainApp.dir/src/Initializers/Object.cpp.obj"
+},
+{
+  "directory": "E:/Coding/Cs/C++/Projects/Game-Engine/build",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DGLFW_INCLUDE_NONE @CMakeFiles/MainApp.dir/includes_CXX.rsp -g -std=gnu++20 -o CMakeFiles\\MainApp.dir\\src\\Initializers\\ShaderClass.cpp.obj -c E:\\Coding\\Cs\\C++\\Projects\\Game-Engine\\src\\Initializers\\ShaderClass.cpp",
+  "file": "E:/Coding/Cs/C++/Projects/Game-Engine/src/Initializers/ShaderClass.cpp",
+  "output": "CMakeFiles/MainApp.dir/src/Initializers/ShaderClass.cpp.obj"
+},
+{
+  "directory": "E:/Coding/Cs/C++/Projects/Game-Engine/build",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DGLFW_INCLUDE_NONE @CMakeFiles/MainApp.dir/includes_CXX.rsp -g -std=gnu++20 -o CMakeFiles\\MainApp.dir\\src\\Initializers\\TextureClass.cpp.obj -c E:\\Coding\\Cs\\C++\\Projects\\Game-Engine\\src\\Initializers\\TextureClass.cpp",
+  "file": "E:/Coding/Cs/C++/Projects/Game-Engine/src/Initializers/TextureClass.cpp",
+  "output": "CMakeFiles/MainApp.dir/src/Initializers/TextureClass.cpp.obj"
+},
+{
+  "directory": "E:/Coding/Cs/C++/Projects/Game-Engine/build",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DGLFW_INCLUDE_NONE @CMakeFiles/MainApp.dir/includes_CXX.rsp -g -std=gnu++20 -o CMakeFiles\\MainApp.dir\\src\\Initializers\\VertexArrayObject.cpp.obj -c E:\\Coding\\Cs\\C++\\Projects\\Game-Engine\\src\\Initializers\\VertexArrayObject.cpp",
+  "file": "E:/Coding/Cs/C++/Projects/Game-Engine/src/Initializers/VertexArrayObject.cpp",
+  "output": "CMakeFiles/MainApp.dir/src/Initializers/VertexArrayObject.cpp.obj"
+},
+{
+  "directory": "E:/Coding/Cs/C++/Projects/Game-Engine/build",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DGLFW_INCLUDE_NONE @CMakeFiles/MainApp.dir/includes_CXX.rsp -g -std=gnu++20 -o CMakeFiles\\MainApp.dir\\src\\Initializers\\VertexBufferObject.cpp.obj -c E:\\Coding\\Cs\\C++\\Projects\\Game-Engine\\src\\Initializers\\VertexBufferObject.cpp",
+  "file": "E:/Coding/Cs/C++/Projects/Game-Engine/src/Initializers/VertexBufferObject.cpp",
+  "output": "CMakeFiles/MainApp.dir/src/Initializers/VertexBufferObject.cpp.obj"
+},
+{
+  "directory": "E:/Coding/Cs/C++/Projects/Game-Engine/build",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DGLFW_INCLUDE_NONE @CMakeFiles/MainApp.dir/includes_CXX.rsp -g -std=gnu++20 -o CMakeFiles\\MainApp.dir\\src\\Initializers\\Window.cpp.obj -c E:\\Coding\\Cs\\C++\\Projects\\Game-Engine\\src\\Initializers\\Window.cpp",
+  "file": "E:/Coding/Cs/C++/Projects/Game-Engine/src/Initializers/Window.cpp",
+  "output": "CMakeFiles/MainApp.dir/src/Initializers/Window.cpp.obj"
+},
+{
+  "directory": "E:/Coding/Cs/C++/Projects/Game-Engine/build",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DGLFW_INCLUDE_NONE @CMakeFiles/MainApp.dir/includes_CXX.rsp -g -std=gnu++20 -o CMakeFiles\\MainApp.dir\\src\\Initializers\\stb.cpp.obj -c E:\\Coding\\Cs\\C++\\Projects\\Game-Engine\\src\\Initializers\\stb.cpp",
+  "file": "E:/Coding/Cs/C++/Projects/Game-Engine/src/Initializers/stb.cpp",
+  "output": "CMakeFiles/MainApp.dir/src/Initializers/stb.cpp.obj"
+}
+]

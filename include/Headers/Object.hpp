@@ -10,12 +10,12 @@
 #include <variant>
 #include <optional>
 
-#include "Vectors.h"
-#include "Headers/VertexArrayObject.h"
-#include "Headers/VertexBufferObject.h"
-#include "Headers/ElementArrayBufferObject.h"
-#include "Headers/TextureClass.h"
-#include "Headers/ShaderClass.h"
+#include "Vectors.hpp"
+#include "Headers/VertexArrayObject.hpp"
+#include "Headers/VertexBufferObject.hpp"
+#include "Headers/ElementArrayBufferObject.hpp"
+#include "Headers/TextureClass.hpp"
+#include "Headers/ShaderClass.hpp"
 
 struct Uniform {
     GLint location;

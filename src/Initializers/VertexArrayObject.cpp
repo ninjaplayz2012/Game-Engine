@@ -1,4 +1,4 @@
-#include "Headers/VertexArrayObject.h"
+#include "Headers/VertexArrayObject.hpp"
 
 VertexArrayObject::VertexArrayObject() {
     glGenVertexArrays(1, &ID);

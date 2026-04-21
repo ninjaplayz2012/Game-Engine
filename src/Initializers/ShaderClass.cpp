@@ -1,4 +1,4 @@
-#include "Headers/ShaderClass.h"
+#include "Headers/ShaderClass.hpp"
 
 std::string GetFileContents(const char* FileName) {
     std::ifstream input(FileName, std::ios::binary);

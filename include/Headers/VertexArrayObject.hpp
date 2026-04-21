@@ -1,7 +1,7 @@
 #ifndef VAO_CLASS_H
 #define VAO_CLASS_H
 
-#include "VertexBufferObject.h"
+#include "VertexBufferObject.hpp"
 
 class VertexArrayObject {
     public:

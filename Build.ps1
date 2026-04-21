@@ -21,7 +21,9 @@ function BuildOpenGLAndProfile {
 
     g++ -std=c++20 -pg main.cpp $Initializers glad.c -Iinclude -lglfw3 -lopengl32 -lgdi32 -luser32 -o Main.exe
     
-    .\Main.exe  # runs first, generates gmon.out on exit
+    .\Main.exe
     
-    gprof Main.exe gmon.out > profile.txt  # then analyze it
+    gprof Main.exe gmon.out > profile.txt
 }
+
+BuildOpenGL

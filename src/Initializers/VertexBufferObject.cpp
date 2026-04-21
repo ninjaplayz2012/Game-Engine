@@ -1,4 +1,4 @@
-#include "Headers/VertexBufferObject.h"
+#include "Headers/VertexBufferObject.hpp"
 
 VertexBufferObject::VertexBufferObject(GLfloat* Vertices, GLsizeiptr Size) {
     glGenBuffers(1, &ID);

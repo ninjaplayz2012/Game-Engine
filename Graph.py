@@ -1,8 +1,6 @@
 import subprocess
 import plotly.graph_objects as go
 import re
-import os
-
 
 result = subprocess.run(
     ["powershell.exe", "-Command", ". .\\build.ps1; BuildOpenGL"],
@@ -37,22 +35,36 @@ if __name__ == "__main__" and not result.stderr:
 
     fig = go.Figure(
         data=[
-            go.Scatter3d(
+            # go.Scatter3d(
+            #     x=XData,
+            #     y=YData,
+            #     z=ZData,
+            #     mode="lines",
+            #     marker=dict(size=4, color="green", opacity=0.8),
+            # ),
+            
+            go.Scatter(
                 x=ZData,
                 y=YData,
-                z=XData,
-                mode="markers",
+                mode="lines",
                 marker=dict(size=4, color="green", opacity=0.8),
-            )
+            ),
+            
+        #     go.Scatter(
+        #         x=ZData,
+        #         y=XData,
+        #         mode="lines",
+        #         marker=dict(size=4, color="green", opacity=0.8)
+        #     )
         ]
     )
 
     fig.update_layout(
-        title="Velocity change over time",
+        title="Position change over time",
         scene=dict(
-            xaxis_title="Time",
-            yaxis_title="Y Velocity",
-            zaxis_title="X Velocity",
+            xaxis_title="X Position",
+            yaxis_title="Y Position",
+            zaxis_title="Time",
         ),
     )
 

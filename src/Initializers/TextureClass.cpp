@@ -1,4 +1,4 @@
-#include "Headers/TextureClass.h"
+#include "Headers/TextureClass.hpp"
 
 Texture::Texture(GLenum TextureType, GLenum TexturePosition, char *Path, const int DesiredChannels, bool FlipVertically) {
     stbi_set_flip_vertically_on_load(FlipVertically);

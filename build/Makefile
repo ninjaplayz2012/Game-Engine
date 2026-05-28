@@ -56,10 +56,10 @@ RM = "C:\Program Files\CMake\bin\cmake.exe" -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = E:\Coding\Cs\C++\Projects\Game-Engine
+CMAKE_SOURCE_DIR = C:\Users\eresk\Documents\Coding\Cs\C++\Projects\Game-Engine
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = E:\Coding\Cs\C++\Projects\Game-Engine\build
+CMAKE_BINARY_DIR = C:\Users\eresk\Documents\Coding\Cs\C++\Projects\Game-Engine\build
 
 #=============================================================================
 # Targets provided globally by CMake.
@@ -86,9 +86,9 @@ rebuild_cache/fast: rebuild_cache
 
 # The main all target
 all: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start E:\Coding\Cs\C++\Projects\Game-Engine\build\CMakeFiles E:\Coding\Cs\C++\Projects\Game-Engine\build\\CMakeFiles\progress.marks
+	$(CMAKE_COMMAND) -E cmake_progress_start C:\Users\eresk\Documents\Coding\Cs\C++\Projects\Game-Engine\build\CMakeFiles C:\Users\eresk\Documents\Coding\Cs\C++\Projects\Game-Engine\build\\CMakeFiles\progress.marks
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 all
-	$(CMAKE_COMMAND) -E cmake_progress_start E:\Coding\Cs\C++\Projects\Game-Engine\build\CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start C:\Users\eresk\Documents\Coding\Cs\C++\Projects\Game-Engine\build\CMakeFiles 0
 .PHONY : all
 
 # The main clean target
@@ -175,6 +175,30 @@ main.s: main.cpp.s
 main.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\MainApp.dir\build.make CMakeFiles/MainApp.dir/main.cpp.s
 .PHONY : main.cpp.s
+
+src/Initializers/Camera.obj: src/Initializers/Camera.cpp.obj
+.PHONY : src/Initializers/Camera.obj
+
+# target to build an object file
+src/Initializers/Camera.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\MainApp.dir\build.make CMakeFiles/MainApp.dir/src/Initializers/Camera.cpp.obj
+.PHONY : src/Initializers/Camera.cpp.obj
+
+src/Initializers/Camera.i: src/Initializers/Camera.cpp.i
+.PHONY : src/Initializers/Camera.i
+
+# target to preprocess a source file
+src/Initializers/Camera.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\MainApp.dir\build.make CMakeFiles/MainApp.dir/src/Initializers/Camera.cpp.i
+.PHONY : src/Initializers/Camera.cpp.i
+
+src/Initializers/Camera.s: src/Initializers/Camera.cpp.s
+.PHONY : src/Initializers/Camera.s
+
+# target to generate assembly for a file
+src/Initializers/Camera.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\MainApp.dir\build.make CMakeFiles/MainApp.dir/src/Initializers/Camera.cpp.s
+.PHONY : src/Initializers/Camera.cpp.s
 
 src/Initializers/ElementArrayBufferObject.obj: src/Initializers/ElementArrayBufferObject.cpp.obj
 .PHONY : src/Initializers/ElementArrayBufferObject.obj
@@ -383,6 +407,9 @@ help:
 	@echo ... main.obj
 	@echo ... main.i
 	@echo ... main.s
+	@echo ... src/Initializers/Camera.obj
+	@echo ... src/Initializers/Camera.i
+	@echo ... src/Initializers/Camera.s
 	@echo ... src/Initializers/ElementArrayBufferObject.obj
 	@echo ... src/Initializers/ElementArrayBufferObject.i
 	@echo ... src/Initializers/ElementArrayBufferObject.s

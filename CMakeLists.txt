@@ -5,6 +5,7 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 file(GLOB_RECURSE INITIALIZER_SOURCES "src/Initializers/*.cpp")
+message(STATUS "Sources: ${INITIALIZER_SOURCES}")
 
 add_executable(MainApp 
     main.cpp 

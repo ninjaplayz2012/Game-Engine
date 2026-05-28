@@ -30,7 +30,17 @@ void Texture::SetParameterfv(GLenum TextureType, GLenum Parameter, GLfloat *Valu
 
 
 void Texture::GenImage2d(GLenum TextureType, GLint Level, GLint InternalColorType, GLint Border, GLenum ColorType) {
-    glTexImage2D(TextureType, Level, InternalColorType, ImgWidth, ImgHeight, Border, ColorType, GL_UNSIGNED_BYTE, Bytes);
+    GLenum Format = GL_RGB;
+    GLenum InternalFormat = GL_RGB;
+    if (NumberColorChannels == 4) {
+        Format = GL_RGBA;
+        InternalFormat = GL_RGBA;
+    } else if (NumberColorChannels == 1) {
+        Format = GL_RED;
+        InternalFormat = GL_RED;
+    }
+
+    glTexImage2D(TextureType, Level, InternalFormat, ImgWidth, ImgHeight, Border, Format, GL_UNSIGNED_BYTE, Bytes);
     glGenerateMipmap(GL_TEXTURE_2D);
 }
 
@@ -39,8 +49,10 @@ void Texture::Bind(GLenum TextureType) {
     glBindTexture(TextureType, ID);
 }
 
-void Texture::UnBind() {
+void Texture::Unbind() {
     stbi_image_free(Bytes);
+    Bytes = nullptr;
+    
     glBindTexture(GL_TEXTURE_2D, 0);
 }
 

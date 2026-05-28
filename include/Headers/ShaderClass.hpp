@@ -14,11 +14,12 @@ std::string GetFileContents(const char *FileName);
 class Shader {
     public:
         GLuint ID;
-
+        
         Shader(const char *VertexFile, const char *FragmentFile);
         Shader() = default;
-
+        
         void Create(const char *VertexFile, const char *FragmentFile);
+        void LogErrors();
         void Activate();
         void Delete();
 };

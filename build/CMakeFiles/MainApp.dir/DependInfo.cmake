@@ -8,16 +8,17 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
-  "E:/Coding/Cs/C++/Projects/Game-Engine/glad.c" "CMakeFiles/MainApp.dir/glad.c.obj" "gcc" "CMakeFiles/MainApp.dir/glad.c.obj.d"
-  "E:/Coding/Cs/C++/Projects/Game-Engine/main.cpp" "CMakeFiles/MainApp.dir/main.cpp.obj" "gcc" "CMakeFiles/MainApp.dir/main.cpp.obj.d"
-  "E:/Coding/Cs/C++/Projects/Game-Engine/src/Initializers/ElementArrayBufferObject.cpp" "CMakeFiles/MainApp.dir/src/Initializers/ElementArrayBufferObject.cpp.obj" "gcc" "CMakeFiles/MainApp.dir/src/Initializers/ElementArrayBufferObject.cpp.obj.d"
-  "E:/Coding/Cs/C++/Projects/Game-Engine/src/Initializers/Object.cpp" "CMakeFiles/MainApp.dir/src/Initializers/Object.cpp.obj" "gcc" "CMakeFiles/MainApp.dir/src/Initializers/Object.cpp.obj.d"
-  "E:/Coding/Cs/C++/Projects/Game-Engine/src/Initializers/ShaderClass.cpp" "CMakeFiles/MainApp.dir/src/Initializers/ShaderClass.cpp.obj" "gcc" "CMakeFiles/MainApp.dir/src/Initializers/ShaderClass.cpp.obj.d"
-  "E:/Coding/Cs/C++/Projects/Game-Engine/src/Initializers/TextureClass.cpp" "CMakeFiles/MainApp.dir/src/Initializers/TextureClass.cpp.obj" "gcc" "CMakeFiles/MainApp.dir/src/Initializers/TextureClass.cpp.obj.d"
-  "E:/Coding/Cs/C++/Projects/Game-Engine/src/Initializers/VertexArrayObject.cpp" "CMakeFiles/MainApp.dir/src/Initializers/VertexArrayObject.cpp.obj" "gcc" "CMakeFiles/MainApp.dir/src/Initializers/VertexArrayObject.cpp.obj.d"
-  "E:/Coding/Cs/C++/Projects/Game-Engine/src/Initializers/VertexBufferObject.cpp" "CMakeFiles/MainApp.dir/src/Initializers/VertexBufferObject.cpp.obj" "gcc" "CMakeFiles/MainApp.dir/src/Initializers/VertexBufferObject.cpp.obj.d"
-  "E:/Coding/Cs/C++/Projects/Game-Engine/src/Initializers/Window.cpp" "CMakeFiles/MainApp.dir/src/Initializers/Window.cpp.obj" "gcc" "CMakeFiles/MainApp.dir/src/Initializers/Window.cpp.obj.d"
-  "E:/Coding/Cs/C++/Projects/Game-Engine/src/Initializers/stb.cpp" "CMakeFiles/MainApp.dir/src/Initializers/stb.cpp.obj" "gcc" "CMakeFiles/MainApp.dir/src/Initializers/stb.cpp.obj.d"
+  "C:/Users/eresk/Documents/Coding/Cs/C++/Projects/Game-Engine/glad.c" "CMakeFiles/MainApp.dir/glad.c.obj" "gcc" "CMakeFiles/MainApp.dir/glad.c.obj.d"
+  "C:/Users/eresk/Documents/Coding/Cs/C++/Projects/Game-Engine/main.cpp" "CMakeFiles/MainApp.dir/main.cpp.obj" "gcc" "CMakeFiles/MainApp.dir/main.cpp.obj.d"
+  "C:/Users/eresk/Documents/Coding/Cs/C++/Projects/Game-Engine/src/Initializers/Camera.cpp" "CMakeFiles/MainApp.dir/src/Initializers/Camera.cpp.obj" "gcc" "CMakeFiles/MainApp.dir/src/Initializers/Camera.cpp.obj.d"
+  "C:/Users/eresk/Documents/Coding/Cs/C++/Projects/Game-Engine/src/Initializers/ElementArrayBufferObject.cpp" "CMakeFiles/MainApp.dir/src/Initializers/ElementArrayBufferObject.cpp.obj" "gcc" "CMakeFiles/MainApp.dir/src/Initializers/ElementArrayBufferObject.cpp.obj.d"
+  "C:/Users/eresk/Documents/Coding/Cs/C++/Projects/Game-Engine/src/Initializers/Object.cpp" "CMakeFiles/MainApp.dir/src/Initializers/Object.cpp.obj" "gcc" "CMakeFiles/MainApp.dir/src/Initializers/Object.cpp.obj.d"
+  "C:/Users/eresk/Documents/Coding/Cs/C++/Projects/Game-Engine/src/Initializers/ShaderClass.cpp" "CMakeFiles/MainApp.dir/src/Initializers/ShaderClass.cpp.obj" "gcc" "CMakeFiles/MainApp.dir/src/Initializers/ShaderClass.cpp.obj.d"
+  "C:/Users/eresk/Documents/Coding/Cs/C++/Projects/Game-Engine/src/Initializers/TextureClass.cpp" "CMakeFiles/MainApp.dir/src/Initializers/TextureClass.cpp.obj" "gcc" "CMakeFiles/MainApp.dir/src/Initializers/TextureClass.cpp.obj.d"
+  "C:/Users/eresk/Documents/Coding/Cs/C++/Projects/Game-Engine/src/Initializers/VertexArrayObject.cpp" "CMakeFiles/MainApp.dir/src/Initializers/VertexArrayObject.cpp.obj" "gcc" "CMakeFiles/MainApp.dir/src/Initializers/VertexArrayObject.cpp.obj.d"
+  "C:/Users/eresk/Documents/Coding/Cs/C++/Projects/Game-Engine/src/Initializers/VertexBufferObject.cpp" "CMakeFiles/MainApp.dir/src/Initializers/VertexBufferObject.cpp.obj" "gcc" "CMakeFiles/MainApp.dir/src/Initializers/VertexBufferObject.cpp.obj.d"
+  "C:/Users/eresk/Documents/Coding/Cs/C++/Projects/Game-Engine/src/Initializers/Window.cpp" "CMakeFiles/MainApp.dir/src/Initializers/Window.cpp.obj" "gcc" "CMakeFiles/MainApp.dir/src/Initializers/Window.cpp.obj.d"
+  "C:/Users/eresk/Documents/Coding/Cs/C++/Projects/Game-Engine/src/Initializers/stb.cpp" "CMakeFiles/MainApp.dir/src/Initializers/stb.cpp.obj" "gcc" "CMakeFiles/MainApp.dir/src/Initializers/stb.cpp.obj.d"
   )
 
 # Targets to which this target links which contain Fortran sources.

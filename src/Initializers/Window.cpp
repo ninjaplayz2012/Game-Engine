@@ -1,6 +1,6 @@
 #include "Headers/Window.hpp"
 
-void OpenGLWindow::CreateWindow(unsigned int Width, unsigned int Height, const char *Title, GLFWmonitor *Monitor, GLFWwindow *Share) {
+void OpenGLWindow::CreateWindow(int Width, int Height, const char *Title, GLFWmonitor *Monitor, GLFWwindow *Share) {
     Window = glfwCreateWindow(Width, Height, Title, Monitor, Share);
     ScreenSize = {0, 0, Width, Height};
     Aspect = Width / (double)Height;
@@ -13,9 +13,23 @@ void OpenGLWindow::SetColor(GLfloat Red, GLfloat Green, GLfloat Blue, GLfloat Al
     glClear(GL_COLOR_BUFFER_BIT);
 }
 
+void OpenGLWindow::ClearDepthBuffer() {
+    glClear(GL_DEPTH_BUFFER_BIT);
+}
+
 void OpenGLWindow::SwapBuffers() {
+    int FrameWidth, FrameHeight;
+    glfwGetFramebufferSize(Window, &FrameWidth, &FrameHeight);
+    
+    ScreenSize[2] = FrameWidth;
+    ScreenSize[3] = FrameHeight;
+    
+    if (FrameHeight > 0) Aspect = (float)FrameWidth / (float)FrameHeight;
+    
+    glViewport(0, 0, FrameWidth, FrameHeight);
     glfwSwapBuffers(Window);
 }
+
 
 void OpenGLWindow::DestroyWindow() {
     glfwDestroyWindow(Window);

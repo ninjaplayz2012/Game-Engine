@@ -52,10 +52,10 @@ RM = "C:\Program Files\CMake\bin\cmake.exe" -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = E:\Coding\Cs\C++\Projects\Game-Engine
+CMAKE_SOURCE_DIR = C:\Users\eresk\Documents\Coding\Cs\C++\Projects\Game-Engine
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = E:\Coding\Cs\C++\Projects\Game-Engine\build
+CMAKE_BINARY_DIR = C:\Users\eresk\Documents\Coding\Cs\C++\Projects\Game-Engine\build
 
 # Include any dependencies generated for this target.
 include CMakeFiles/MainApp.dir/depend.make
@@ -73,158 +73,174 @@ CMakeFiles/MainApp.dir/codegen:
 
 CMakeFiles/MainApp.dir/main.cpp.obj: CMakeFiles/MainApp.dir/flags.make
 CMakeFiles/MainApp.dir/main.cpp.obj: CMakeFiles/MainApp.dir/includes_CXX.rsp
-CMakeFiles/MainApp.dir/main.cpp.obj: E:/Coding/Cs/C++/Projects/Game-Engine/main.cpp
+CMakeFiles/MainApp.dir/main.cpp.obj: C:/Users/eresk/Documents/Coding/Cs/C++/Projects/Game-Engine/main.cpp
 CMakeFiles/MainApp.dir/main.cpp.obj: CMakeFiles/MainApp.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=E:\Coding\Cs\C++\Projects\Game-Engine\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/MainApp.dir/main.cpp.obj"
-	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/MainApp.dir/main.cpp.obj -MF CMakeFiles\MainApp.dir\main.cpp.obj.d -o CMakeFiles\MainApp.dir\main.cpp.obj -c E:\Coding\Cs\C++\Projects\Game-Engine\main.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\eresk\Documents\Coding\Cs\C++\Projects\Game-Engine\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/MainApp.dir/main.cpp.obj"
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/MainApp.dir/main.cpp.obj -MF CMakeFiles\MainApp.dir\main.cpp.obj.d -o CMakeFiles\MainApp.dir\main.cpp.obj -c C:\Users\eresk\Documents\Coding\Cs\C++\Projects\Game-Engine\main.cpp
 
 CMakeFiles/MainApp.dir/main.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/MainApp.dir/main.cpp.i"
-	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E E:\Coding\Cs\C++\Projects\Game-Engine\main.cpp > CMakeFiles\MainApp.dir\main.cpp.i
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\eresk\Documents\Coding\Cs\C++\Projects\Game-Engine\main.cpp > CMakeFiles\MainApp.dir\main.cpp.i
 
 CMakeFiles/MainApp.dir/main.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/MainApp.dir/main.cpp.s"
-	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S E:\Coding\Cs\C++\Projects\Game-Engine\main.cpp -o CMakeFiles\MainApp.dir\main.cpp.s
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\eresk\Documents\Coding\Cs\C++\Projects\Game-Engine\main.cpp -o CMakeFiles\MainApp.dir\main.cpp.s
 
 CMakeFiles/MainApp.dir/glad.c.obj: CMakeFiles/MainApp.dir/flags.make
 CMakeFiles/MainApp.dir/glad.c.obj: CMakeFiles/MainApp.dir/includes_C.rsp
-CMakeFiles/MainApp.dir/glad.c.obj: E:/Coding/Cs/C++/Projects/Game-Engine/glad.c
+CMakeFiles/MainApp.dir/glad.c.obj: C:/Users/eresk/Documents/Coding/Cs/C++/Projects/Game-Engine/glad.c
 CMakeFiles/MainApp.dir/glad.c.obj: CMakeFiles/MainApp.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=E:\Coding\Cs\C++\Projects\Game-Engine\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building C object CMakeFiles/MainApp.dir/glad.c.obj"
-	C:\msys64\ucrt64\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/MainApp.dir/glad.c.obj -MF CMakeFiles\MainApp.dir\glad.c.obj.d -o CMakeFiles\MainApp.dir\glad.c.obj -c E:\Coding\Cs\C++\Projects\Game-Engine\glad.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\eresk\Documents\Coding\Cs\C++\Projects\Game-Engine\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building C object CMakeFiles/MainApp.dir/glad.c.obj"
+	C:\msys64\ucrt64\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/MainApp.dir/glad.c.obj -MF CMakeFiles\MainApp.dir\glad.c.obj.d -o CMakeFiles\MainApp.dir\glad.c.obj -c C:\Users\eresk\Documents\Coding\Cs\C++\Projects\Game-Engine\glad.c
 
 CMakeFiles/MainApp.dir/glad.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/MainApp.dir/glad.c.i"
-	C:\msys64\ucrt64\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E E:\Coding\Cs\C++\Projects\Game-Engine\glad.c > CMakeFiles\MainApp.dir\glad.c.i
+	C:\msys64\ucrt64\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E C:\Users\eresk\Documents\Coding\Cs\C++\Projects\Game-Engine\glad.c > CMakeFiles\MainApp.dir\glad.c.i
 
 CMakeFiles/MainApp.dir/glad.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/MainApp.dir/glad.c.s"
-	C:\msys64\ucrt64\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S E:\Coding\Cs\C++\Projects\Game-Engine\glad.c -o CMakeFiles\MainApp.dir\glad.c.s
+	C:\msys64\ucrt64\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S C:\Users\eresk\Documents\Coding\Cs\C++\Projects\Game-Engine\glad.c -o CMakeFiles\MainApp.dir\glad.c.s
+
+CMakeFiles/MainApp.dir/src/Initializers/Camera.cpp.obj: CMakeFiles/MainApp.dir/flags.make
+CMakeFiles/MainApp.dir/src/Initializers/Camera.cpp.obj: CMakeFiles/MainApp.dir/includes_CXX.rsp
+CMakeFiles/MainApp.dir/src/Initializers/Camera.cpp.obj: C:/Users/eresk/Documents/Coding/Cs/C++/Projects/Game-Engine/src/Initializers/Camera.cpp
+CMakeFiles/MainApp.dir/src/Initializers/Camera.cpp.obj: CMakeFiles/MainApp.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\eresk\Documents\Coding\Cs\C++\Projects\Game-Engine\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/MainApp.dir/src/Initializers/Camera.cpp.obj"
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/MainApp.dir/src/Initializers/Camera.cpp.obj -MF CMakeFiles\MainApp.dir\src\Initializers\Camera.cpp.obj.d -o CMakeFiles\MainApp.dir\src\Initializers\Camera.cpp.obj -c C:\Users\eresk\Documents\Coding\Cs\C++\Projects\Game-Engine\src\Initializers\Camera.cpp
+
+CMakeFiles/MainApp.dir/src/Initializers/Camera.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/MainApp.dir/src/Initializers/Camera.cpp.i"
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\eresk\Documents\Coding\Cs\C++\Projects\Game-Engine\src\Initializers\Camera.cpp > CMakeFiles\MainApp.dir\src\Initializers\Camera.cpp.i
+
+CMakeFiles/MainApp.dir/src/Initializers/Camera.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/MainApp.dir/src/Initializers/Camera.cpp.s"
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\eresk\Documents\Coding\Cs\C++\Projects\Game-Engine\src\Initializers\Camera.cpp -o CMakeFiles\MainApp.dir\src\Initializers\Camera.cpp.s
 
 CMakeFiles/MainApp.dir/src/Initializers/ElementArrayBufferObject.cpp.obj: CMakeFiles/MainApp.dir/flags.make
 CMakeFiles/MainApp.dir/src/Initializers/ElementArrayBufferObject.cpp.obj: CMakeFiles/MainApp.dir/includes_CXX.rsp
-CMakeFiles/MainApp.dir/src/Initializers/ElementArrayBufferObject.cpp.obj: E:/Coding/Cs/C++/Projects/Game-Engine/src/Initializers/ElementArrayBufferObject.cpp
+CMakeFiles/MainApp.dir/src/Initializers/ElementArrayBufferObject.cpp.obj: C:/Users/eresk/Documents/Coding/Cs/C++/Projects/Game-Engine/src/Initializers/ElementArrayBufferObject.cpp
 CMakeFiles/MainApp.dir/src/Initializers/ElementArrayBufferObject.cpp.obj: CMakeFiles/MainApp.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=E:\Coding\Cs\C++\Projects\Game-Engine\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/MainApp.dir/src/Initializers/ElementArrayBufferObject.cpp.obj"
-	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/MainApp.dir/src/Initializers/ElementArrayBufferObject.cpp.obj -MF CMakeFiles\MainApp.dir\src\Initializers\ElementArrayBufferObject.cpp.obj.d -o CMakeFiles\MainApp.dir\src\Initializers\ElementArrayBufferObject.cpp.obj -c E:\Coding\Cs\C++\Projects\Game-Engine\src\Initializers\ElementArrayBufferObject.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\eresk\Documents\Coding\Cs\C++\Projects\Game-Engine\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/MainApp.dir/src/Initializers/ElementArrayBufferObject.cpp.obj"
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/MainApp.dir/src/Initializers/ElementArrayBufferObject.cpp.obj -MF CMakeFiles\MainApp.dir\src\Initializers\ElementArrayBufferObject.cpp.obj.d -o CMakeFiles\MainApp.dir\src\Initializers\ElementArrayBufferObject.cpp.obj -c C:\Users\eresk\Documents\Coding\Cs\C++\Projects\Game-Engine\src\Initializers\ElementArrayBufferObject.cpp
 
 CMakeFiles/MainApp.dir/src/Initializers/ElementArrayBufferObject.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/MainApp.dir/src/Initializers/ElementArrayBufferObject.cpp.i"
-	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E E:\Coding\Cs\C++\Projects\Game-Engine\src\Initializers\ElementArrayBufferObject.cpp > CMakeFiles\MainApp.dir\src\Initializers\ElementArrayBufferObject.cpp.i
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\eresk\Documents\Coding\Cs\C++\Projects\Game-Engine\src\Initializers\ElementArrayBufferObject.cpp > CMakeFiles\MainApp.dir\src\Initializers\ElementArrayBufferObject.cpp.i
 
 CMakeFiles/MainApp.dir/src/Initializers/ElementArrayBufferObject.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/MainApp.dir/src/Initializers/ElementArrayBufferObject.cpp.s"
-	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S E:\Coding\Cs\C++\Projects\Game-Engine\src\Initializers\ElementArrayBufferObject.cpp -o CMakeFiles\MainApp.dir\src\Initializers\ElementArrayBufferObject.cpp.s
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\eresk\Documents\Coding\Cs\C++\Projects\Game-Engine\src\Initializers\ElementArrayBufferObject.cpp -o CMakeFiles\MainApp.dir\src\Initializers\ElementArrayBufferObject.cpp.s
 
 CMakeFiles/MainApp.dir/src/Initializers/Object.cpp.obj: CMakeFiles/MainApp.dir/flags.make
 CMakeFiles/MainApp.dir/src/Initializers/Object.cpp.obj: CMakeFiles/MainApp.dir/includes_CXX.rsp
-CMakeFiles/MainApp.dir/src/Initializers/Object.cpp.obj: E:/Coding/Cs/C++/Projects/Game-Engine/src/Initializers/Object.cpp
+CMakeFiles/MainApp.dir/src/Initializers/Object.cpp.obj: C:/Users/eresk/Documents/Coding/Cs/C++/Projects/Game-Engine/src/Initializers/Object.cpp
 CMakeFiles/MainApp.dir/src/Initializers/Object.cpp.obj: CMakeFiles/MainApp.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=E:\Coding\Cs\C++\Projects\Game-Engine\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/MainApp.dir/src/Initializers/Object.cpp.obj"
-	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/MainApp.dir/src/Initializers/Object.cpp.obj -MF CMakeFiles\MainApp.dir\src\Initializers\Object.cpp.obj.d -o CMakeFiles\MainApp.dir\src\Initializers\Object.cpp.obj -c E:\Coding\Cs\C++\Projects\Game-Engine\src\Initializers\Object.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\eresk\Documents\Coding\Cs\C++\Projects\Game-Engine\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/MainApp.dir/src/Initializers/Object.cpp.obj"
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/MainApp.dir/src/Initializers/Object.cpp.obj -MF CMakeFiles\MainApp.dir\src\Initializers\Object.cpp.obj.d -o CMakeFiles\MainApp.dir\src\Initializers\Object.cpp.obj -c C:\Users\eresk\Documents\Coding\Cs\C++\Projects\Game-Engine\src\Initializers\Object.cpp
 
 CMakeFiles/MainApp.dir/src/Initializers/Object.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/MainApp.dir/src/Initializers/Object.cpp.i"
-	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E E:\Coding\Cs\C++\Projects\Game-Engine\src\Initializers\Object.cpp > CMakeFiles\MainApp.dir\src\Initializers\Object.cpp.i
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\eresk\Documents\Coding\Cs\C++\Projects\Game-Engine\src\Initializers\Object.cpp > CMakeFiles\MainApp.dir\src\Initializers\Object.cpp.i
 
 CMakeFiles/MainApp.dir/src/Initializers/Object.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/MainApp.dir/src/Initializers/Object.cpp.s"
-	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S E:\Coding\Cs\C++\Projects\Game-Engine\src\Initializers\Object.cpp -o CMakeFiles\MainApp.dir\src\Initializers\Object.cpp.s
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\eresk\Documents\Coding\Cs\C++\Projects\Game-Engine\src\Initializers\Object.cpp -o CMakeFiles\MainApp.dir\src\Initializers\Object.cpp.s
 
 CMakeFiles/MainApp.dir/src/Initializers/ShaderClass.cpp.obj: CMakeFiles/MainApp.dir/flags.make
 CMakeFiles/MainApp.dir/src/Initializers/ShaderClass.cpp.obj: CMakeFiles/MainApp.dir/includes_CXX.rsp
-CMakeFiles/MainApp.dir/src/Initializers/ShaderClass.cpp.obj: E:/Coding/Cs/C++/Projects/Game-Engine/src/Initializers/ShaderClass.cpp
+CMakeFiles/MainApp.dir/src/Initializers/ShaderClass.cpp.obj: C:/Users/eresk/Documents/Coding/Cs/C++/Projects/Game-Engine/src/Initializers/ShaderClass.cpp
 CMakeFiles/MainApp.dir/src/Initializers/ShaderClass.cpp.obj: CMakeFiles/MainApp.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=E:\Coding\Cs\C++\Projects\Game-Engine\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/MainApp.dir/src/Initializers/ShaderClass.cpp.obj"
-	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/MainApp.dir/src/Initializers/ShaderClass.cpp.obj -MF CMakeFiles\MainApp.dir\src\Initializers\ShaderClass.cpp.obj.d -o CMakeFiles\MainApp.dir\src\Initializers\ShaderClass.cpp.obj -c E:\Coding\Cs\C++\Projects\Game-Engine\src\Initializers\ShaderClass.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\eresk\Documents\Coding\Cs\C++\Projects\Game-Engine\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/MainApp.dir/src/Initializers/ShaderClass.cpp.obj"
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/MainApp.dir/src/Initializers/ShaderClass.cpp.obj -MF CMakeFiles\MainApp.dir\src\Initializers\ShaderClass.cpp.obj.d -o CMakeFiles\MainApp.dir\src\Initializers\ShaderClass.cpp.obj -c C:\Users\eresk\Documents\Coding\Cs\C++\Projects\Game-Engine\src\Initializers\ShaderClass.cpp
 
 CMakeFiles/MainApp.dir/src/Initializers/ShaderClass.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/MainApp.dir/src/Initializers/ShaderClass.cpp.i"
-	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E E:\Coding\Cs\C++\Projects\Game-Engine\src\Initializers\ShaderClass.cpp > CMakeFiles\MainApp.dir\src\Initializers\ShaderClass.cpp.i
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\eresk\Documents\Coding\Cs\C++\Projects\Game-Engine\src\Initializers\ShaderClass.cpp > CMakeFiles\MainApp.dir\src\Initializers\ShaderClass.cpp.i
 
 CMakeFiles/MainApp.dir/src/Initializers/ShaderClass.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/MainApp.dir/src/Initializers/ShaderClass.cpp.s"
-	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S E:\Coding\Cs\C++\Projects\Game-Engine\src\Initializers\ShaderClass.cpp -o CMakeFiles\MainApp.dir\src\Initializers\ShaderClass.cpp.s
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\eresk\Documents\Coding\Cs\C++\Projects\Game-Engine\src\Initializers\ShaderClass.cpp -o CMakeFiles\MainApp.dir\src\Initializers\ShaderClass.cpp.s
 
 CMakeFiles/MainApp.dir/src/Initializers/TextureClass.cpp.obj: CMakeFiles/MainApp.dir/flags.make
 CMakeFiles/MainApp.dir/src/Initializers/TextureClass.cpp.obj: CMakeFiles/MainApp.dir/includes_CXX.rsp
-CMakeFiles/MainApp.dir/src/Initializers/TextureClass.cpp.obj: E:/Coding/Cs/C++/Projects/Game-Engine/src/Initializers/TextureClass.cpp
+CMakeFiles/MainApp.dir/src/Initializers/TextureClass.cpp.obj: C:/Users/eresk/Documents/Coding/Cs/C++/Projects/Game-Engine/src/Initializers/TextureClass.cpp
 CMakeFiles/MainApp.dir/src/Initializers/TextureClass.cpp.obj: CMakeFiles/MainApp.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=E:\Coding\Cs\C++\Projects\Game-Engine\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/MainApp.dir/src/Initializers/TextureClass.cpp.obj"
-	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/MainApp.dir/src/Initializers/TextureClass.cpp.obj -MF CMakeFiles\MainApp.dir\src\Initializers\TextureClass.cpp.obj.d -o CMakeFiles\MainApp.dir\src\Initializers\TextureClass.cpp.obj -c E:\Coding\Cs\C++\Projects\Game-Engine\src\Initializers\TextureClass.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\eresk\Documents\Coding\Cs\C++\Projects\Game-Engine\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/MainApp.dir/src/Initializers/TextureClass.cpp.obj"
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/MainApp.dir/src/Initializers/TextureClass.cpp.obj -MF CMakeFiles\MainApp.dir\src\Initializers\TextureClass.cpp.obj.d -o CMakeFiles\MainApp.dir\src\Initializers\TextureClass.cpp.obj -c C:\Users\eresk\Documents\Coding\Cs\C++\Projects\Game-Engine\src\Initializers\TextureClass.cpp
 
 CMakeFiles/MainApp.dir/src/Initializers/TextureClass.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/MainApp.dir/src/Initializers/TextureClass.cpp.i"
-	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E E:\Coding\Cs\C++\Projects\Game-Engine\src\Initializers\TextureClass.cpp > CMakeFiles\MainApp.dir\src\Initializers\TextureClass.cpp.i
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\eresk\Documents\Coding\Cs\C++\Projects\Game-Engine\src\Initializers\TextureClass.cpp > CMakeFiles\MainApp.dir\src\Initializers\TextureClass.cpp.i
 
 CMakeFiles/MainApp.dir/src/Initializers/TextureClass.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/MainApp.dir/src/Initializers/TextureClass.cpp.s"
-	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S E:\Coding\Cs\C++\Projects\Game-Engine\src\Initializers\TextureClass.cpp -o CMakeFiles\MainApp.dir\src\Initializers\TextureClass.cpp.s
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\eresk\Documents\Coding\Cs\C++\Projects\Game-Engine\src\Initializers\TextureClass.cpp -o CMakeFiles\MainApp.dir\src\Initializers\TextureClass.cpp.s
 
 CMakeFiles/MainApp.dir/src/Initializers/VertexArrayObject.cpp.obj: CMakeFiles/MainApp.dir/flags.make
 CMakeFiles/MainApp.dir/src/Initializers/VertexArrayObject.cpp.obj: CMakeFiles/MainApp.dir/includes_CXX.rsp
-CMakeFiles/MainApp.dir/src/Initializers/VertexArrayObject.cpp.obj: E:/Coding/Cs/C++/Projects/Game-Engine/src/Initializers/VertexArrayObject.cpp
+CMakeFiles/MainApp.dir/src/Initializers/VertexArrayObject.cpp.obj: C:/Users/eresk/Documents/Coding/Cs/C++/Projects/Game-Engine/src/Initializers/VertexArrayObject.cpp
 CMakeFiles/MainApp.dir/src/Initializers/VertexArrayObject.cpp.obj: CMakeFiles/MainApp.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=E:\Coding\Cs\C++\Projects\Game-Engine\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/MainApp.dir/src/Initializers/VertexArrayObject.cpp.obj"
-	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/MainApp.dir/src/Initializers/VertexArrayObject.cpp.obj -MF CMakeFiles\MainApp.dir\src\Initializers\VertexArrayObject.cpp.obj.d -o CMakeFiles\MainApp.dir\src\Initializers\VertexArrayObject.cpp.obj -c E:\Coding\Cs\C++\Projects\Game-Engine\src\Initializers\VertexArrayObject.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\eresk\Documents\Coding\Cs\C++\Projects\Game-Engine\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/MainApp.dir/src/Initializers/VertexArrayObject.cpp.obj"
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/MainApp.dir/src/Initializers/VertexArrayObject.cpp.obj -MF CMakeFiles\MainApp.dir\src\Initializers\VertexArrayObject.cpp.obj.d -o CMakeFiles\MainApp.dir\src\Initializers\VertexArrayObject.cpp.obj -c C:\Users\eresk\Documents\Coding\Cs\C++\Projects\Game-Engine\src\Initializers\VertexArrayObject.cpp
 
 CMakeFiles/MainApp.dir/src/Initializers/VertexArrayObject.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/MainApp.dir/src/Initializers/VertexArrayObject.cpp.i"
-	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E E:\Coding\Cs\C++\Projects\Game-Engine\src\Initializers\VertexArrayObject.cpp > CMakeFiles\MainApp.dir\src\Initializers\VertexArrayObject.cpp.i
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\eresk\Documents\Coding\Cs\C++\Projects\Game-Engine\src\Initializers\VertexArrayObject.cpp > CMakeFiles\MainApp.dir\src\Initializers\VertexArrayObject.cpp.i
 
 CMakeFiles/MainApp.dir/src/Initializers/VertexArrayObject.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/MainApp.dir/src/Initializers/VertexArrayObject.cpp.s"
-	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S E:\Coding\Cs\C++\Projects\Game-Engine\src\Initializers\VertexArrayObject.cpp -o CMakeFiles\MainApp.dir\src\Initializers\VertexArrayObject.cpp.s
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\eresk\Documents\Coding\Cs\C++\Projects\Game-Engine\src\Initializers\VertexArrayObject.cpp -o CMakeFiles\MainApp.dir\src\Initializers\VertexArrayObject.cpp.s
 
 CMakeFiles/MainApp.dir/src/Initializers/VertexBufferObject.cpp.obj: CMakeFiles/MainApp.dir/flags.make
 CMakeFiles/MainApp.dir/src/Initializers/VertexBufferObject.cpp.obj: CMakeFiles/MainApp.dir/includes_CXX.rsp
-CMakeFiles/MainApp.dir/src/Initializers/VertexBufferObject.cpp.obj: E:/Coding/Cs/C++/Projects/Game-Engine/src/Initializers/VertexBufferObject.cpp
+CMakeFiles/MainApp.dir/src/Initializers/VertexBufferObject.cpp.obj: C:/Users/eresk/Documents/Coding/Cs/C++/Projects/Game-Engine/src/Initializers/VertexBufferObject.cpp
 CMakeFiles/MainApp.dir/src/Initializers/VertexBufferObject.cpp.obj: CMakeFiles/MainApp.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=E:\Coding\Cs\C++\Projects\Game-Engine\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/MainApp.dir/src/Initializers/VertexBufferObject.cpp.obj"
-	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/MainApp.dir/src/Initializers/VertexBufferObject.cpp.obj -MF CMakeFiles\MainApp.dir\src\Initializers\VertexBufferObject.cpp.obj.d -o CMakeFiles\MainApp.dir\src\Initializers\VertexBufferObject.cpp.obj -c E:\Coding\Cs\C++\Projects\Game-Engine\src\Initializers\VertexBufferObject.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\eresk\Documents\Coding\Cs\C++\Projects\Game-Engine\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object CMakeFiles/MainApp.dir/src/Initializers/VertexBufferObject.cpp.obj"
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/MainApp.dir/src/Initializers/VertexBufferObject.cpp.obj -MF CMakeFiles\MainApp.dir\src\Initializers\VertexBufferObject.cpp.obj.d -o CMakeFiles\MainApp.dir\src\Initializers\VertexBufferObject.cpp.obj -c C:\Users\eresk\Documents\Coding\Cs\C++\Projects\Game-Engine\src\Initializers\VertexBufferObject.cpp
 
 CMakeFiles/MainApp.dir/src/Initializers/VertexBufferObject.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/MainApp.dir/src/Initializers/VertexBufferObject.cpp.i"
-	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E E:\Coding\Cs\C++\Projects\Game-Engine\src\Initializers\VertexBufferObject.cpp > CMakeFiles\MainApp.dir\src\Initializers\VertexBufferObject.cpp.i
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\eresk\Documents\Coding\Cs\C++\Projects\Game-Engine\src\Initializers\VertexBufferObject.cpp > CMakeFiles\MainApp.dir\src\Initializers\VertexBufferObject.cpp.i
 
 CMakeFiles/MainApp.dir/src/Initializers/VertexBufferObject.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/MainApp.dir/src/Initializers/VertexBufferObject.cpp.s"
-	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S E:\Coding\Cs\C++\Projects\Game-Engine\src\Initializers\VertexBufferObject.cpp -o CMakeFiles\MainApp.dir\src\Initializers\VertexBufferObject.cpp.s
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\eresk\Documents\Coding\Cs\C++\Projects\Game-Engine\src\Initializers\VertexBufferObject.cpp -o CMakeFiles\MainApp.dir\src\Initializers\VertexBufferObject.cpp.s
 
 CMakeFiles/MainApp.dir/src/Initializers/Window.cpp.obj: CMakeFiles/MainApp.dir/flags.make
 CMakeFiles/MainApp.dir/src/Initializers/Window.cpp.obj: CMakeFiles/MainApp.dir/includes_CXX.rsp
-CMakeFiles/MainApp.dir/src/Initializers/Window.cpp.obj: E:/Coding/Cs/C++/Projects/Game-Engine/src/Initializers/Window.cpp
+CMakeFiles/MainApp.dir/src/Initializers/Window.cpp.obj: C:/Users/eresk/Documents/Coding/Cs/C++/Projects/Game-Engine/src/Initializers/Window.cpp
 CMakeFiles/MainApp.dir/src/Initializers/Window.cpp.obj: CMakeFiles/MainApp.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=E:\Coding\Cs\C++\Projects\Game-Engine\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object CMakeFiles/MainApp.dir/src/Initializers/Window.cpp.obj"
-	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/MainApp.dir/src/Initializers/Window.cpp.obj -MF CMakeFiles\MainApp.dir\src\Initializers\Window.cpp.obj.d -o CMakeFiles\MainApp.dir\src\Initializers\Window.cpp.obj -c E:\Coding\Cs\C++\Projects\Game-Engine\src\Initializers\Window.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\eresk\Documents\Coding\Cs\C++\Projects\Game-Engine\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Building CXX object CMakeFiles/MainApp.dir/src/Initializers/Window.cpp.obj"
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/MainApp.dir/src/Initializers/Window.cpp.obj -MF CMakeFiles\MainApp.dir\src\Initializers\Window.cpp.obj.d -o CMakeFiles\MainApp.dir\src\Initializers\Window.cpp.obj -c C:\Users\eresk\Documents\Coding\Cs\C++\Projects\Game-Engine\src\Initializers\Window.cpp
 
 CMakeFiles/MainApp.dir/src/Initializers/Window.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/MainApp.dir/src/Initializers/Window.cpp.i"
-	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E E:\Coding\Cs\C++\Projects\Game-Engine\src\Initializers\Window.cpp > CMakeFiles\MainApp.dir\src\Initializers\Window.cpp.i
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\eresk\Documents\Coding\Cs\C++\Projects\Game-Engine\src\Initializers\Window.cpp > CMakeFiles\MainApp.dir\src\Initializers\Window.cpp.i
 
 CMakeFiles/MainApp.dir/src/Initializers/Window.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/MainApp.dir/src/Initializers/Window.cpp.s"
-	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S E:\Coding\Cs\C++\Projects\Game-Engine\src\Initializers\Window.cpp -o CMakeFiles\MainApp.dir\src\Initializers\Window.cpp.s
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\eresk\Documents\Coding\Cs\C++\Projects\Game-Engine\src\Initializers\Window.cpp -o CMakeFiles\MainApp.dir\src\Initializers\Window.cpp.s
 
 CMakeFiles/MainApp.dir/src/Initializers/stb.cpp.obj: CMakeFiles/MainApp.dir/flags.make
 CMakeFiles/MainApp.dir/src/Initializers/stb.cpp.obj: CMakeFiles/MainApp.dir/includes_CXX.rsp
-CMakeFiles/MainApp.dir/src/Initializers/stb.cpp.obj: E:/Coding/Cs/C++/Projects/Game-Engine/src/Initializers/stb.cpp
+CMakeFiles/MainApp.dir/src/Initializers/stb.cpp.obj: C:/Users/eresk/Documents/Coding/Cs/C++/Projects/Game-Engine/src/Initializers/stb.cpp
 CMakeFiles/MainApp.dir/src/Initializers/stb.cpp.obj: CMakeFiles/MainApp.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=E:\Coding\Cs\C++\Projects\Game-Engine\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Building CXX object CMakeFiles/MainApp.dir/src/Initializers/stb.cpp.obj"
-	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/MainApp.dir/src/Initializers/stb.cpp.obj -MF CMakeFiles\MainApp.dir\src\Initializers\stb.cpp.obj.d -o CMakeFiles\MainApp.dir\src\Initializers\stb.cpp.obj -c E:\Coding\Cs\C++\Projects\Game-Engine\src\Initializers\stb.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\eresk\Documents\Coding\Cs\C++\Projects\Game-Engine\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Building CXX object CMakeFiles/MainApp.dir/src/Initializers/stb.cpp.obj"
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/MainApp.dir/src/Initializers/stb.cpp.obj -MF CMakeFiles\MainApp.dir\src\Initializers\stb.cpp.obj.d -o CMakeFiles\MainApp.dir\src\Initializers\stb.cpp.obj -c C:\Users\eresk\Documents\Coding\Cs\C++\Projects\Game-Engine\src\Initializers\stb.cpp
 
 CMakeFiles/MainApp.dir/src/Initializers/stb.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/MainApp.dir/src/Initializers/stb.cpp.i"
-	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E E:\Coding\Cs\C++\Projects\Game-Engine\src\Initializers\stb.cpp > CMakeFiles\MainApp.dir\src\Initializers\stb.cpp.i
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\eresk\Documents\Coding\Cs\C++\Projects\Game-Engine\src\Initializers\stb.cpp > CMakeFiles\MainApp.dir\src\Initializers\stb.cpp.i
 
 CMakeFiles/MainApp.dir/src/Initializers/stb.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/MainApp.dir/src/Initializers/stb.cpp.s"
-	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S E:\Coding\Cs\C++\Projects\Game-Engine\src\Initializers\stb.cpp -o CMakeFiles\MainApp.dir\src\Initializers\stb.cpp.s
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\eresk\Documents\Coding\Cs\C++\Projects\Game-Engine\src\Initializers\stb.cpp -o CMakeFiles\MainApp.dir\src\Initializers\stb.cpp.s
 
 # Object files for target MainApp
 MainApp_OBJECTS = \
 "CMakeFiles/MainApp.dir/main.cpp.obj" \
 "CMakeFiles/MainApp.dir/glad.c.obj" \
+"CMakeFiles/MainApp.dir/src/Initializers/Camera.cpp.obj" \
 "CMakeFiles/MainApp.dir/src/Initializers/ElementArrayBufferObject.cpp.obj" \
 "CMakeFiles/MainApp.dir/src/Initializers/Object.cpp.obj" \
 "CMakeFiles/MainApp.dir/src/Initializers/ShaderClass.cpp.obj" \
@@ -239,6 +255,7 @@ MainApp_EXTERNAL_OBJECTS =
 
 MainApp.exe: CMakeFiles/MainApp.dir/main.cpp.obj
 MainApp.exe: CMakeFiles/MainApp.dir/glad.c.obj
+MainApp.exe: CMakeFiles/MainApp.dir/src/Initializers/Camera.cpp.obj
 MainApp.exe: CMakeFiles/MainApp.dir/src/Initializers/ElementArrayBufferObject.cpp.obj
 MainApp.exe: CMakeFiles/MainApp.dir/src/Initializers/Object.cpp.obj
 MainApp.exe: CMakeFiles/MainApp.dir/src/Initializers/ShaderClass.cpp.obj
@@ -251,7 +268,7 @@ MainApp.exe: CMakeFiles/MainApp.dir/build.make
 MainApp.exe: CMakeFiles/MainApp.dir/linkLibs.rsp
 MainApp.exe: CMakeFiles/MainApp.dir/objects1.rsp
 MainApp.exe: CMakeFiles/MainApp.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=E:\Coding\Cs\C++\Projects\Game-Engine\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Linking CXX executable MainApp.exe"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=C:\Users\eresk\Documents\Coding\Cs\C++\Projects\Game-Engine\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_12) "Linking CXX executable MainApp.exe"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles\MainApp.dir\link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.
@@ -263,6 +280,6 @@ CMakeFiles/MainApp.dir/clean:
 .PHONY : CMakeFiles/MainApp.dir/clean
 
 CMakeFiles/MainApp.dir/depend:
-	$(CMAKE_COMMAND) -E cmake_depends "MinGW Makefiles" E:\Coding\Cs\C++\Projects\Game-Engine E:\Coding\Cs\C++\Projects\Game-Engine E:\Coding\Cs\C++\Projects\Game-Engine\build E:\Coding\Cs\C++\Projects\Game-Engine\build E:\Coding\Cs\C++\Projects\Game-Engine\build\CMakeFiles\MainApp.dir\DependInfo.cmake "--color=$(COLOR)" MainApp
+	$(CMAKE_COMMAND) -E cmake_depends "MinGW Makefiles" C:\Users\eresk\Documents\Coding\Cs\C++\Projects\Game-Engine C:\Users\eresk\Documents\Coding\Cs\C++\Projects\Game-Engine C:\Users\eresk\Documents\Coding\Cs\C++\Projects\Game-Engine\build C:\Users\eresk\Documents\Coding\Cs\C++\Projects\Game-Engine\build C:\Users\eresk\Documents\Coding\Cs\C++\Projects\Game-Engine\build\CMakeFiles\MainApp.dir\DependInfo.cmake "--color=$(COLOR)" MainApp
 .PHONY : CMakeFiles/MainApp.dir/depend
 

@@ -4,64 +4,96 @@
 #include <glad/glad.h>
 #include <GLFW/glfw3.h>
 #include <vector>
-#include <array>
-#include <unordered_map>
 #include <functional>
-#include <variant>
-#include <optional>
+#include <glm/glm.hpp>
+#include <glm/gtc/type_ptr.hpp>
 
-#include "Vectors.hpp"
+#include "Headers/Vectors.hpp"
 #include "Headers/VertexArrayObject.hpp"
 #include "Headers/VertexBufferObject.hpp"
 #include "Headers/ElementArrayBufferObject.hpp"
 #include "Headers/TextureClass.hpp"
 #include "Headers/ShaderClass.hpp"
+#include "Headers/CameraClass.hpp"
 
 struct Uniform {
-    GLint location;
-    std::function<void(GLint)> setter;
+    GLint Location;
+    std::function<void(GLint)> Setter;
     
-    Uniform(GLint location, std::function<void(GLint)> setter) : location(location), setter(setter) {}
+    Uniform(GLint Location, std::function<void(GLint)> Setter) : Location(Location), Setter(Setter) {}
     Uniform() = default;
-
-    void Set() const {
-        setter(location);
-    }
+    
+    void Set() const { Setter(Location); }
 };
-class Object2d {
+
+template <typename Vector>
+struct Mesh {
+    VertexArrayObject VAO;
+    VertexBufferObject VBO;
+    ElementArrayBufferObject EBO;
+    
+    std::vector<GLfloat> VertexArray;
+    std::vector<Vector> *Vertices{nullptr};
+    std::vector<GLuint> *Indices{nullptr};
+    
+    Mesh(std::vector<Vector> *Vertices, std::vector<GLuint> *Indices) : Vertices(Vertices), Indices(Indices) {}
+    Mesh(std::vector<Vector> *Vertices) : Vertices(Vertices) {}
+    Mesh() = default;
+};
+
+// Base class handles structural tasks without shadowing variables
+class BaseObject {
+    public:
+        Shader ShaderProgram;
+        Texture ObjectTexture;
+        
+        virtual ~BaseObject() = default; // Critical for safe inheritance cleanup
+        
+        void CreateTexture(const char* FilePath, GLuint TexturePosition, int DesiredChannels = STBI_rgb_alpha);
+        void SetUniform(const char *Name, std::function<void(GLint)> setter);
+    protected:
+        std::vector<Uniform> UniformIds = {}; // Shared nicely by children
+};
+
+class Object2d : public BaseObject {
     public:
         Vector2d Position;
-        std::vector<Vector2d> *Vertices;
-        VertexArrayObject VAO;
-        VertexBufferObject VBO;
-        ElementArrayBufferObject EBO;
-        std::vector<GLfloat> VertexArray;
-        GLuint *Indices;
-        Shader ShaderProgram;
-        Texture Texture0;
-
-        Object2d(std::vector<Vector2d> *Vertices) : Vertices(Vertices) {}
-
-        void DrawObject(GLuint *Indices, int IndexSize, const char* VertexShader, const char* FragmentShader);
-        void DrawObject();
-        void CreateTexture(char* FilePath);
-        void LinkAttrib(GLuint Layout, GLuint NumberComponents, GLenum Type, GLsizeiptr Stride, void *Offset);
-        void Unbind();
-        void Update(GLuint DrawType, int IndexSize);
-        void SetUniform(const char *Name, std::function<void(GLint)> setter);
-        void Render();
-        void DestroyObject();
-    private:
-        std::vector<Uniform> UniformIds = {};
+        Mesh<Vector2d> *ObjectMesh;
         
+        Object2d(Mesh<Vector2d> *ObjectMesh) : ObjectMesh(ObjectMesh) {}
+        Object2d() = default;
+        
+        Shader *CreateShader(const char* VertexShader, const char* FragmentShader);
+        Shader *CreateShader();
+        
+        void LinkAttrib(GLuint Layout, GLuint NumberComponents, GLenum Type, GLsizeiptr Stride, void *Offset);
+        void Bind();
+        void Unbind();
+        void Update();
+        virtual void Render(GLenum DrawType);
+        void DestroyObject();
 };
 
-class Object3d {
+class Object3d : public BaseObject {
     public:
         Vector3d Position;
-        std::vector<Vector3d> Verticies;
+        Mesh<Vector3d> *ObjectMesh;
         
-        void DrawObject(std::vector<Vector3d> Verticies);
+        Object3d(Mesh<Vector3d> *ObjectMesh) : ObjectMesh(ObjectMesh) { glEnable(GL_DEPTH_TEST); }
+        Object3d() : BaseObject() { glEnable(GL_DEPTH_TEST); }
+        
+        Shader *CreateShader(const char* VertexShader, const char* FragmentShader);
+        Shader *CreateShader();
+        
+        void LinkAttrib(GLuint Layout, GLuint NumberComponents, GLenum Type, GLsizeiptr Stride, void *Offset);
+        void Bind();
+        void Unbind();
+        
+        void Update(Camera &Cam);
+        void Render(GLenum DrawType);
+        void DestroyObject();
+    private:
+        glm::mat4 ModelMatrix = glm::mat4(1.0f);
 };
 
 #endif

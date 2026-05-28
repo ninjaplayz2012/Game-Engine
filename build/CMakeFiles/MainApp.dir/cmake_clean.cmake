@@ -3,6 +3,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/MainApp.dir/glad.c.obj.d"
   "CMakeFiles/MainApp.dir/main.cpp.obj"
   "CMakeFiles/MainApp.dir/main.cpp.obj.d"
+  "CMakeFiles/MainApp.dir/src/Initializers/Camera.cpp.obj"
+  "CMakeFiles/MainApp.dir/src/Initializers/Camera.cpp.obj.d"
   "CMakeFiles/MainApp.dir/src/Initializers/ElementArrayBufferObject.cpp.obj"
   "CMakeFiles/MainApp.dir/src/Initializers/ElementArrayBufferObject.cpp.obj.d"
   "CMakeFiles/MainApp.dir/src/Initializers/Object.cpp.obj"

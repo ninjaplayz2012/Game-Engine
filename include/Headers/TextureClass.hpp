@@ -10,7 +10,7 @@ class Texture {
         unsigned char *Bytes;
         int ImgWidth, ImgHeight, NumberColorChannels;
         bool Created = false;
-
+        
         Texture(GLenum TextureType, GLenum TexturePosition, char *Path, const int DesiredChannels, bool FlipVertically);
         Texture() = default;
         
@@ -18,11 +18,11 @@ class Texture {
         
         void SetParameteri(GLenum TextureType, GLenum Parameter, GLint Value);
         void SetParameterfv(GLenum TextureType, GLenum Parameter, GLfloat *Value);
-
+        
         void GenImage2d(GLenum TextureType, GLint Level, GLint InternalColorType, GLint Border, GLenum ColorType);
-
+        
         void Bind(GLenum TextureType);
-        void UnBind();
+        void Unbind();
         void Delete();
 };
 

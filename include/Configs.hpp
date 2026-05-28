@@ -12,3 +12,4 @@
 #include "Headers/Object.hpp"
 #include "Headers/Mouse.hpp"
 #include "Headers/Helpers.hpp"
+#include "Headers/PhysicsObject.hpp"

@@ -1,128 +1,106 @@
 #include "Configs.hpp"
 
 // Global Constants
-static constexpr float Size = 0.25f;
-static constexpr float BottomPos = -1.0f;
-static constexpr float TopPos = 1.0f;
-static constexpr float LeftPos = -1.0f;
-static constexpr float RightPos = 1.0f;
+static constexpr float PixelSize = 100.0f;
 static constexpr double Restitution = 0.75;
+static constexpr unsigned int Width = 800;
+static constexpr unsigned int Height = 800;
+
+std::vector<Vector3d> PyramidVertices = {
+    {-0.5f,  0.0f,  0.5f,   0.0f, 0.0f,   -0.0f, -1.0f,  0.0f},
+    {-0.5f,  0.0f, -0.5f,   0.0f, 1.0f,   -0.0f, -1.0f,  0.0f},
+    { 0.5f,  0.0f, -0.5f,   1.0f, 1.0f,   -0.0f, -1.0f,  0.0f},
+    { 0.5f,  0.0f,  0.5f,   1.0f, 0.0f,   -0.0f, -1.0f,  0.0f},
+
+    {-0.5f,  0.0f,  0.5f,   0.0f, 0.0f,   -0.8f,  0.5f,  0.0f},
+    {-0.5f,  0.0f, -0.5f,   1.0f, 0.0f,   -0.8f,  0.5f,  0.0f},
+    { 0.0f,  0.8f,  0.0f,   0.5f, 1.0f,   -0.8f,  0.5f,  0.0f},
+
+    {-0.5f,  0.0f, -0.5f,   0.0f, 0.0f,    0.0f,  0.5f, -0.8f},
+    { 0.5f,  0.0f, -0.5f,   1.0f, 0.0f,    0.0f,  0.5f, -0.8f},
+    { 0.0f,  0.8f,  0.0f,   0.5f, 1.0f,    0.0f,  0.5f, -0.8f},
+
+    { 0.5f,  0.0f, -0.5f,   0.0f, 0.0f,    0.8f,  0.5f,  0.0f},
+    { 0.5f,  0.0f,  0.5f,   1.0f, 0.0f,    0.8f,  0.5f,  0.0f},
+    { 0.0f,  0.8f,  0.0f,   0.5f, 1.0f,    0.8f,  0.5f,  0.0f},
+
+    { 0.5f,  0.0f,  0.5f,   0.0f, 0.0f,    0.0f,  0.5f,  0.8f},
+    {-0.5f,  0.0f,  0.5f,   1.0f, 0.0f,    0.0f,  0.5f,  0.8f},
+    { 0.0f,  0.8f,  0.0f,   0.5f, 1.0f,    0.0f,  0.5f,  0.8f}
+};
+
+std::vector<GLuint> PyramidIndices = {
+    0, 1, 2, // Bottom side
+    0, 2, 3, // Bottom side
+    4, 6, 5, // Left side
+    7, 9, 8, // Non-facing side
+    10, 12, 11, // Right side
+    13, 15, 14 // Facing side
+};
+
+void GeneratePyramid(Object3d& Object);
 
 int main() {
+    // Initialize OpenGL
     if (!glfwInit()) return -1;
     
+    // Create a window and window hint
     OpenGLWindow Window;
     Window.WindowHint();
-    Window.WindowHint(GLFW_RESIZABLE, GLFW_FALSE);
-    
-    Window.CreateWindow(1920 / 4, 1080 / 4, "Test", nullptr, nullptr);
+    Window.CreateWindow(Width, Height, "Test", nullptr, nullptr);
    
     Window.LoadGlad();
-    glfwSwapInterval(2);
+    glfwSwapInterval(1); // Window updates every 2 frames so a computer at 60 fps would run at 30 fps
     
-    // Create Mouse
-    Mouse UserMouse{&Window};
+    Mesh PyramidMesh{&PyramidVertices, &PyramidIndices};
+    Object3d Pyramid{&PyramidMesh};
+    GeneratePyramid(Pyramid);
     
-    // Variables
-    double Time = glfwGetTime();
-    double Value = abs(sinf(Time));
-    GLuint *Width = &Window.ScreenSize[2];
-    GLuint *Height = &Window.ScreenSize[3];
+    Camera Cam(Width, Height, glm::vec3(0.0f, 0.0f, 2.0f));
     
-    std::vector<Vector2d> Vertices = VectorUtils::GenerateCircle(50);
-    
-    // Constants
-    const double Aspect = Window.Aspect;
-    const double Radius = (Vertices[1] - Vertices[0]).Magnitude() * Size * Aspect;
-    
-    // Create Circle with vertices
-    Object2d Circle{&Vertices};
-    Circle.CreateTexture((char *)"Resources/Textures/File.png");
-    Circle.DrawObject(nullptr, 0, "src/Shaders/Textures/TextureVertexShader.vert", "src/Shaders/Textures/TextureFragmentShader.frag");
-    
-    // Link attribs
-    Circle.LinkAttrib(0, 3, GL_FLOAT, 5 * sizeof(float), (void*)0);
-    Circle.LinkAttrib(1, 2, GL_FLOAT, 5 * sizeof(float), (void*)(3 * sizeof(float)));
-    
-    // Set uniforms
-    Circle.SetUniform("uAspect", [Aspect](GLint loc) {glUniform1f(loc, Aspect);});
-    Circle.SetUniform("uScale", [&Value](GLint loc){glUniform1f(loc, Size);});
-    Circle.SetUniform("tex0", [](GLint loc){glUniform1i(loc, 0);});
-    
-    Circle.Unbind();
-    
-    Vector2d Velocity{0, 0};
-    Vector2d Acceleration{0, -1};
-    
-    double Start = glfwGetTime();
-    double PreviousTime = Start;
-    double DeltaTime;
-    double FPS;
-    
-    bool MouseHeldDown = false;
-    Vector2d MouseVelocity{};
-    Vector2d PreviousMousePosition{};
-    
-    UserMouse.LeftMouseButton.Connect([&Circle, &MouseHeldDown, &PreviousMousePosition, Radius](Vector2d MousePosition){
-        bool InRadius = (MousePosition - Circle.Position).Magnitude() < Radius;
-        if (!InRadius) return;
-        
-        PreviousMousePosition = MousePosition;
-        MouseHeldDown = true;
-    });
-    UserMouse.LeftMouseButtonReleased.Connect([&MouseVelocity, &MouseHeldDown, &PreviousMousePosition, &Velocity, &DeltaTime](Vector2d MousePosition){
-        if (!MouseHeldDown) return;
-        
-        MouseHeldDown = false;
-        MouseVelocity = MousePosition - PreviousMousePosition;
-        Velocity = MouseVelocity / DeltaTime * 0.75;
-    });
-    
+    // Render Loop
     while (!glfwWindowShouldClose(Window.Window)) {
-        Window.SetColor(0.25f, 0.25f, 0.25f, 1.0f);
-        UserMouse.DetectEvents();
-       
-        Time = glfwGetTime();
-        DeltaTime = Time - PreviousTime;
-        FPS = 1 / DeltaTime;
+        // Set the color of the window
+        Window.SetColor(0.0f, 0.05f, 0.15f, 1.0f);
+        Window.ClearDepthBuffer();
         
-        Velocity += Acceleration * DeltaTime;
+        Cam.UpdateMatrix(45.0f, 0.1f, 100.0f);
+        Cam.HandleInputs(Window.Window);
         
-        PreviousTime = Time;
-        Value = abs(sinf(Time));
+        Pyramid.Update(Cam);
+        Pyramid.Render(GL_TRIANGLES);
         
-        if (!MouseHeldDown) Circle.Position += Velocity * DeltaTime;
-        else Circle.Position = UserMouse.GetMousePosition();
-        
-        if (Circle.Position.y - Radius < BottomPos) {
-            Circle.Position.y = BottomPos + Radius;
-            Velocity.y = -Velocity.y * Restitution;
-        } else if (Circle.Position.y + Radius > TopPos) {
-            Circle.Position.y = TopPos - Radius;
-            Velocity.y = -Velocity.y * Restitution;
-        }
-        
-        if (Circle.Position.x - Radius < LeftPos) {
-            Circle.Position.x = LeftPos + Radius;
-            Velocity.x = -Velocity.x * Restitution;
-        } else if (Circle.Position.x + Radius > RightPos) {
-            Circle.Position.x = RightPos - Radius;
-            Velocity.x = -Velocity.x * Restitution;
-        }
-        
-        Circle.Update(GL_TRIANGLE_FAN, 0);
-        Circle.Render();
-        
-        std::cout << "Position: " << Circle.Position.x << ", " << Circle.Position.y << ", " << Time - Start << "\n";
-        // std::cout << "Cursor Position: " << UserMouse.GetMousePosition().x << ", " << UserMouse.GetMousePosition().y << ", " << Time - Start << "\n";
-        
+        // Swap window buffers so you can see the changes
         Window.SwapBuffers();
+        
+        // Poll the glfw events
         glfwPollEvents();
     }
     
-    Circle.DestroyObject();
-    Window.DestroyWindow();
+    // Destroy objects
+    
+    // Terminate OpenGL
     glfwTerminate();
     
     return 0;
+}
+
+void GeneratePyramid(Object3d& Object) {
+    Object.CreateShader();
+    
+    // Link Attributes
+    Object.LinkAttrib(0, 3, GL_FLOAT, 5 * sizeof(float), (void*)0);
+    Object.LinkAttrib(2, 2, GL_FLOAT, 5 * sizeof(float), (void*)(3 * sizeof(float)));
+    
+    // Unbind the object
+    Object.Unbind();
+    
+    Object.CreateTexture("Resources/Textures/File.png", GL_TEXTURE0);
+    
+    Object.SetUniform("HasConstantColor", [](GLint Location){ glUniform1i(Location, GL_FALSE); });
+    Object.SetUniform("ConstantColor", [](GLint Location){ glUniform4f(Location, 0.0f, 0.95f, 0.75f, 1.0f); });
+    Object.SetUniform("HasTexture", [](GLint Location){ glUniform1i(Location, GL_TRUE); });
+    Object.SetUniform("Tex0", [](GLint Location){ glUniform1i(Location, 0); });
+    Object.SetUniform("Scale", [](GLint Location){ glUniform1f(Location, 0.25f); });
+    Object.SetUniform("Tween", [](GLint Location){ glUniform3f(Location, 0.0f, 0.0f, 0.0f); });
 }

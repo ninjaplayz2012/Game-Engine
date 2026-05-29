@@ -1,19 +1,12 @@
 #version 330 core
-in vec4 Color;
-in vec2 TextureCoordinate;
 in vec3 NormalVector;
 in vec3 CurrentPosition;
 
-uniform sampler2D Tex0;
-uniform bool HasTexture;
-uniform bool HasConstantColor;
-uniform vec4 ConstantColor;
+uniform vec4 Color;
 uniform vec4 LightColor;
 uniform vec3 LightPosition;
 uniform vec3 CameraPosition;
 uniform float Ambient;
-
-out vec4 FragColor;
 
 void main() {
     // diffuse lighting
@@ -28,11 +21,5 @@ void main() {
     float SpecularAmount = pow(max(dot(ViewDirection, ReflectionDirection), 0.0), 8);
     float Specular = SpecularAmount * SpecularLight;
     
-    if (HasTexture) {
-        FragColor = texture(Tex0, TextureCoordinate) * LightColor * (Diffuse + Ambient + Specular);
-    } else if (HasConstantColor) {
-        FragColor = ConstantColor * LightColor * (Diffuse + Ambient + Specular);
-    } else {
-        FragColor = Color * LightColor * (Diffuse + Ambient + Specular);
-    }
+    FragColor = Color * LightColor * (Diffuse + Ambient + Specular);
 }

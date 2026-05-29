@@ -120,19 +120,19 @@ Shader *Object3d::CreateShader(const char* VertexShader, const char* FragmentSha
     std::vector<Vector3d> *Vertices = ObjectMesh->Vertices;
     std::vector<GLfloat> &VertexArray = ObjectMesh->VertexArray;
     
-    Position = Vector3d(0.0f, 0.0f, 0.0f);
+    // REMOVED: Position = Vector3d(0.0f, 0.0f, 0.0f); <-- Do not overwrite local object positions!
     int Size = Vertices->size();
     
     int TotalFloats = 0;
     for (Vector3d& v : *Vertices) {
-        TotalFloats += 3;
-        if (v.HasColor) TotalFloats += 4;
-        if (v.HasTex)   TotalFloats += 2;
+        TotalFloats += 3; // Positions
+        if (v.HasColor)  TotalFloats += 4;
+        if (v.HasTex)    TotalFloats += 2;
+        if (v.HasNormal) TotalFloats += 3; // ADD THIS: Account for normal floats
     }
     VertexArray.resize(TotalFloats);
     
     int i = 0;
-    
     for (Vector3d &v : *Vertices) {
         VertexArray[i++] = v.x;
         VertexArray[i++] = v.y;
@@ -149,6 +149,12 @@ Shader *Object3d::CreateShader(const char* VertexShader, const char* FragmentSha
             VertexArray[i++] = v.TexX;
             VertexArray[i++] = v.TexY;
         }
+        
+        if (v.HasNormal) {
+            VertexArray[i++] = v.NormalX;
+            VertexArray[i++] = v.NormalY;
+            VertexArray[i++] = v.NormalZ;
+        }
     }
     
     ShaderProgram.Create(VertexShader, FragmentShader);
@@ -156,7 +162,7 @@ Shader *Object3d::CreateShader(const char* VertexShader, const char* FragmentSha
     ObjectMesh->VBO.Create(VertexArray.data(), VertexArray.size() * sizeof(GLfloat));
     if (ObjectMesh->Indices != nullptr) ObjectMesh->EBO.Create(ObjectMesh->Indices->data(), ObjectMesh->Indices->size() * sizeof(GLuint));
     
-    GLint uOffsetId = glGetUniformLocation(ShaderProgram.ID, "uOffset");
+    GLint uOffsetId = glGetUniformLocation(ShaderProgram.ID, "Offset");
     UniformIds.emplace_back(uOffsetId, [this](GLint Location) {glUniform3f(Location, Position.x, Position.y, Position.z);});
     
     ObjectMesh->VAO.Unbind();
@@ -213,4 +219,10 @@ void Object3d::Render(GLenum DrawType) {
     }
     
     Unbind();
+}
+
+void Object3d::DestroyObject() {
+    ObjectMesh->VAO.Delete();
+    ObjectMesh->VBO.Delete();
+    if (ObjectMesh->EBO.ID) ObjectMesh->EBO.Delete();
 }

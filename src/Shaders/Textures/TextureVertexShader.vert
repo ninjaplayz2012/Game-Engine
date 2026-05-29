@@ -5,13 +5,18 @@ layout (location = 1) in vec2 aTextureCoordinate;
 
 out vec2 TextureCoordinate;
 
-uniform float uScale;
-uniform float uAspect;
-uniform vec3 uOffset;
+uniform float Scale;
+uniform float Aspect;
+uniform vec3 Offset;
 
 void main() {
-    vec3 scaledPos = vec3((aPos.x / uAspect) * uScale, aPos.yz * uScale) + uOffset;
-    gl_Position = vec4(scaledPos, 1.0);
+    if (Scale != 0.0) {
+        vec3 scaledPos = vec3((aPos.x / Aspect) * Scale, aPos.yz * Scale) + Offset;
+        gl_Position = vec4(scaledPos, 1.0);
+    } else {
+        vec3 scaledPos = vec3((aPos.x / Aspect), aPos.yz) + Offset;
+        gl_Position = vec4(scaledPos, 1.0);
+    }
     
     TextureCoordinate = aTextureCoordinate;
 }

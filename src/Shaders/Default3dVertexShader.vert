@@ -1,25 +1,20 @@
 #version 330 core
 
 layout (location = 0) in vec3 aPos;
-layout (location = 1) in vec4 aColor;
-layout (location = 2) in vec2 aTextureCoordinate;
-
-out vec4 Color;
-out vec2 TextureCoordinate;
 
 uniform mat4 CameraMatrix;
 uniform mat4 ModelMatrix;
 
 uniform float Scale;
-uniform vec3 Tween;
+uniform float Aspect;
+uniform vec3 Offset;
 
 void main() {
     if (Scale != 0.0) {
-        gl_Position = CameraMatrix * vec4(aPos * Scale + Tween, 1.0);
+        vec3 scaledPos = vec3((aPos.x / Aspect) * Scale, aPos.yz * Scale) + Offset;
+        gl_Position = CameraMatrix * ModelMatrix * vec4(scaledPos, 1.0);
     } else {
-        gl_Position = CameraMatrix * vec4(aPos + Tween, 1.0);
+        vec3 scaledPos = vec3((aPos.x / Aspect), aPos.yz) + Offset;
+        gl_Position = CameraMatrix * ModelMatrix * vec4(scaledPos, 1.0);
     }
-    
-    Color = aColor;
-    TextureCoordinate = aTextureCoordinate;
 }

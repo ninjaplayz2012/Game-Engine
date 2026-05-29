@@ -79,8 +79,8 @@ class Object3d : public BaseObject {
         Vector3d Position;
         Mesh<Vector3d> *ObjectMesh;
         
-        Object3d(Mesh<Vector3d> *ObjectMesh) : ObjectMesh(ObjectMesh) { glEnable(GL_DEPTH_TEST); }
-        Object3d() : BaseObject() { glEnable(GL_DEPTH_TEST); }
+        Object3d(Mesh<Vector3d> *ObjectMesh) : ObjectMesh(ObjectMesh) {}
+        Object3d() : BaseObject() {}
         
         Shader *CreateShader(const char* VertexShader, const char* FragmentShader);
         Shader *CreateShader();

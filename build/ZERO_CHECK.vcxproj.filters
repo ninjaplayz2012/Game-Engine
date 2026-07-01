@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="18.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\cleon\OneDrive\Documents\Coding\Cs\C++\Projects\Game-Engine\build\CMakeFiles\6d70dea8ed77328e356b511b3cf766b8\generate.stamp.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{766151DA-1D3B-35CD-878B-BDFC9C0F02A4}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

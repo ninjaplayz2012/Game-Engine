@@ -1,0 +1,8 @@
+================================================================================
+Linker Errors
+Generated: 2026-06-22T03:44:26.360Z
+Total Errors: 1
+================================================================================
+
+[LNK4098] (MSVC)
+defaultlib 'MSVCRT' conflicts with use of other libs; use /NODEFAULTLIB:library [C:\Users\cleon\OneDrive\Documents\Coding\Cs\C++\Projects\Game-Engine\build\MainApp.vcxproj]

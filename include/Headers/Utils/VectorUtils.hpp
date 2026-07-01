@@ -12,8 +12,8 @@ namespace VectorUtils {
         Vertices.emplace_back(0.0f, 0.0f, 0.5f, 0.5f);
     
         for (int i = 0; i <= Sides; i++) {
-            double X = cosf((i / (double)Sides) * 2 * M_PI);
-            double Y = sinf((i / (double)Sides) * 2 * M_PI);
+            float X = cosf((i / (float)Sides) * 2.0f * static_cast<float>(M_PI));
+            float Y = sinf((i / (float)Sides) * 2.0f * static_cast<float>(M_PI));
             Vertices.emplace_back(X, Y, (X + 1) / 2, (Y + 1) / 2);
         }
         

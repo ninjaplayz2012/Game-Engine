@@ -9,12 +9,13 @@ class Texture {
         GLuint ID;
         unsigned char *Bytes;
         int ImgWidth, ImgHeight, NumberColorChannels;
+        GLuint Position;
         bool Created = false;
         
-        Texture(GLenum TextureType, GLenum TexturePosition, char *Path, const int DesiredChannels, bool FlipVertically);
+        Texture(GLenum TextureType, GLenum TexturePosition, const char *Path, const int DesiredChannels, bool FlipVertically);
         Texture() = default;
         
-        void Create(GLenum TextureType, GLenum TexturePosition, char *Path, const int DesiredChannels, bool FlipVertically);
+        void Create(GLenum TextureType, GLenum TexturePosition, const char *Path, const int DesiredChannels, bool FlipVertically);
         
         void SetParameteri(GLenum TextureType, GLenum Parameter, GLint Value);
         void SetParameterfv(GLenum TextureType, GLenum Parameter, GLfloat *Value);

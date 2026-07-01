@@ -31,20 +31,20 @@ struct Vector2d {
     
     Vector2d() = default;
     
-    double Magnitude() const {
+    float Magnitude() const {
         return sqrt((x * x) + (y * y));
     }
     
-    double MagnitudeSquared() const {
+    float MagnitudeSquared() const {
         return (x * x) + (y * y);
     }
     
-    double Dot(const Vector2d &OtherVector) const {
+    float Dot(const Vector2d &OtherVector) const {
         return x * OtherVector.x + y * OtherVector.y;
     }
     
     Vector2d Unit() const {
-        double Mag = Magnitude();
+        float Mag = Magnitude();
         
         if (MagnitudeSquared() < 1e-9) {
             return Vector2d(0, 0);
@@ -62,10 +62,10 @@ struct Vector2d {
     }
     
     Vector2d RotateDegrees(const float Degrees) const {
-        return Rotate(Degrees * (M_PI / 180));
+        return Rotate(Degrees * (static_cast<float>(M_PI) / 180.0f));
     }
     
-    Vector2d Lerp(const Vector2d &OtherVector, const double Time) const {
+    Vector2d Lerp(const Vector2d &OtherVector, const float Time) const {
         return *this + (OtherVector - *this) * Time;
     }
     
@@ -85,11 +85,11 @@ struct Vector2d {
         return Vector2d(x / OtherVector.x, y / OtherVector.y);
     }
     
-    Vector2d operator*(const double &Number) const {
+    Vector2d operator*(const float &Number) const {
         return Vector2d(x * Number, y * Number);
     }
 
-    Vector2d operator/(const double &Number) const {
+    Vector2d operator/(const float &Number) const {
         return Vector2d(x / Number, y / Number);
     }
     
@@ -117,13 +117,13 @@ struct Vector2d {
         return *this;
     }
     
-    Vector2d& operator*=(const double &Number) {
+    Vector2d& operator*=(const float &Number) {
         x *= Number;
         y *= Number;
         return *this;
     }
 
-    Vector2d& operator/=(const double &Number) {
+    Vector2d& operator/=(const float &Number) {
         x /= Number;
         y /= Number;
         return *this;
@@ -145,7 +145,7 @@ struct Edge2d {
         return NormalVector.Unit();
     }
 
-    Edge2d Lerp(const Edge2d &OtherEdge, const double Time) const {
+    Edge2d Lerp(const Edge2d &OtherEdge, const float Time) const {
         Vector2d NewPoint1 = Point1.Lerp(OtherEdge.Point1, Time);
         Vector2d NewPoint2 = Point2.Lerp(OtherEdge.Point2, Time); 
 
@@ -238,17 +238,17 @@ struct Vector3d {
     
     Vector3d() = default;
     
-    double Magnitude() const {
+    float Magnitude() const {
         return sqrt((x * x) + (y * y) + (z * z));
     }
     
     Vector3d Unit() const {
-        double Mag = Magnitude();
+        float Mag = Magnitude();
         if (Mag < 1e-9) return Vector3d(0, 0, 0);
         return *this / Mag;
     }
     
-    double Dot(const Vector3d &OtherVector) const {
+    float Dot(const Vector3d &OtherVector) const {
         return x * OtherVector.x + y * OtherVector.y + z * OtherVector.z;
     }
     
@@ -265,16 +265,16 @@ struct Vector3d {
     Vector3d operator-(const Vector3d &Other) const { return Vector3d(x - Other.x, y - Other.y, z - Other.z); }
     Vector3d operator*(const Vector3d &Other) const { return Vector3d(x * Other.x, y * Other.y, z * Other.z); }
     Vector3d operator/(const Vector3d &Other) const { return Vector3d(x / Other.x, y / Other.y, z / Other.z); }
-    Vector3d operator*(const double Num) const { return Vector3d(x * Num, y * Num, z * Num); }
-    Vector3d operator/(const double Num) const { return Vector3d(x / Num, y / Num, z / Num); }
+    Vector3d operator*(const float Num) const { return Vector3d(x * Num, y * Num, z * Num); }
+    Vector3d operator/(const float Num) const { return Vector3d(x / Num, y / Num, z / Num); }
     
     // Add missing implementations for reference operators if used by physics engine loops:
     Vector3d& operator+=(const Vector3d &Other) { x += Other.x; y += Other.y; z += Other.z; return *this; }
     Vector3d& operator-=(const Vector3d &Other) { x -= Other.x; y -= Other.y; z -= Other.z; return *this; }
     Vector3d& operator*=(const Vector3d &Other) { x *= Other.x; y *= Other.y; z *= Other.z; return *this; }
     Vector3d& operator/=(const Vector3d &Other) { x /= Other.x; y /= Other.y; z /= Other.z; return *this; }
-    Vector3d& operator*=(const double Number) { x *= Number; y *= Number; z *= Number; return *this; }
-    Vector3d& operator/=(const double Number) { x /= Number; y /= Number; z /= Number; return *this; }
+    Vector3d& operator*=(const float Number) { x *= Number; y *= Number; z *= Number; return *this; }
+    Vector3d& operator/=(const float Number) { x /= Number; y /= Number; z /= Number; return *this; }
 };
 
 struct Edge3d {

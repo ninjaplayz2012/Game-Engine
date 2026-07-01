@@ -1,0 +1,46 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="18.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="C:\Users\cleon\OneDrive\Documents\Coding\Cs\C++\Projects\Game-Engine\main.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cleon\OneDrive\Documents\Coding\Cs\C++\Projects\Game-Engine\glad.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cleon\OneDrive\Documents\Coding\Cs\C++\Projects\Game-Engine\src\Initializers\Camera.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cleon\OneDrive\Documents\Coding\Cs\C++\Projects\Game-Engine\src\Initializers\ElementArrayBufferObject.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cleon\OneDrive\Documents\Coding\Cs\C++\Projects\Game-Engine\src\Initializers\Object.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cleon\OneDrive\Documents\Coding\Cs\C++\Projects\Game-Engine\src\Initializers\ShaderClass.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cleon\OneDrive\Documents\Coding\Cs\C++\Projects\Game-Engine\src\Initializers\TextureClass.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cleon\OneDrive\Documents\Coding\Cs\C++\Projects\Game-Engine\src\Initializers\VertexArrayObject.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cleon\OneDrive\Documents\Coding\Cs\C++\Projects\Game-Engine\src\Initializers\VertexBufferObject.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cleon\OneDrive\Documents\Coding\Cs\C++\Projects\Game-Engine\src\Initializers\Window.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\cleon\OneDrive\Documents\Coding\Cs\C++\Projects\Game-Engine\src\Initializers\stb.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\cleon\OneDrive\Documents\Coding\Cs\C++\Projects\Game-Engine\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{2298D211-2148-320B-933E-F885CCAC3855}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

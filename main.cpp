@@ -6,43 +6,18 @@ static constexpr double Restitution = 0.75;
 static constexpr unsigned int Width = 800;
 static constexpr unsigned int Height = 800;
 
-std::vector<Vector3d> PyramidVertices = {
+std::vector<Vector3d> PlaneVertices = {
     // Position (X,Y,Z)      // UV (U,V)   // Lighting Normal (X,Y,Z)
     // -----------------------------------------------------------------
-    // Square Base (Facing down)
-    {-0.5f,  0.0f,  0.5f,   0.0f, 0.0f,    0.0f, -1.0f,  0.0f},
-    {-0.5f,  0.0f, -0.5f,   0.0f, 1.0f,    0.0f, -1.0f,  0.0f},
-    { 0.5f,  0.0f, -0.5f,   1.0f, 1.0f,    0.0f, -1.0f,  0.0f},
-    { 0.5f,  0.0f,  0.5f,   1.0f, 0.0f,    0.0f, -1.0f,  0.0f},
-
-    // Left Wall
-    {-0.5f,  0.0f,  0.5f,   0.0f, 0.0f,   -0.848f, 0.53f,  0.0f},
-    {-0.5f,  0.0f, -0.5f,   1.0f, 0.0f,   -0.848f, 0.53f,  0.0f},
-    { 0.0f,  0.8f,  0.0f,   0.5f, 1.0f,   -0.848f, 0.53f,  0.0f},
-
-    // Back Wall
-    {-0.5f,  0.0f, -0.5f,   0.0f, 0.0f,    0.0f, 0.53f, -0.848f},
-    { 0.5f,  0.0f, -0.5f,   1.0f, 0.0f,    0.0f, 0.53f, -0.848f},
-    { 0.0f,  0.8f,  0.0f,   0.5f, 1.0f,    0.0f, 0.53f, -0.848f},
-
-    // Right Wall
-    { 0.5f,  0.0f, -0.5f,   0.0f, 0.0f,    0.848f, 0.53f,  0.0f},
-    { 0.5f,  0.0f,  0.5f,   1.0f, 0.0f,    0.848f, 0.53f,  0.0f},
-    { 0.0f,  0.8f,  0.0f,   0.5f, 1.0f,    0.848f, 0.53f,  0.0f},
-
-    // Front Wall
-    { 0.5f,  0.0f,  0.5f,   0.0f, 0.0f,    0.0f, 0.53f,  0.848f},
-    {-0.5f,  0.0f,  0.5f,   1.0f, 0.0f,    0.0f, 0.53f,  0.848f},
-    { 0.0f,  0.8f,  0.0f,   0.5f, 1.0f,    0.0f, 0.53f,  0.848f} 
+    {-0.5f,  0.0f,  0.5f,   0.0f, 0.0f, 0.0f, 1.0f,  0.0f}, // Top Left
+    {-0.5f,  0.0f, -0.5f,   0.0f, 1.0f, 0.0f, 1.0f,  0.0f}, // Bottom Left
+    { 0.5f,  0.0f, -0.5f,   1.0f, 1.0f, 0.0f, 1.0f,  0.0f}, // Bottom Right
+    { 0.5f,  0.0f,  0.5f,   1.0f, 0.0f, 0.0f, 1.0f,  0.0f}, // Top Right
 };
 
-std::vector<GLuint> PyramidIndices = {
-    0, 1, 2, // Bottom side
-    0, 2, 3, // Bottom side
-    4, 6, 5, // Left side
-    7, 9, 8, // Non-facing side
-    10, 12, 11, // Right side
-    13, 15, 14 // Facing side
+std::vector<GLuint> PlaneIndices = {
+    1, 0, 3,
+    1, 3, 2
 };
 
 std::vector<Vector3d> CubeVertices = {
@@ -78,7 +53,7 @@ std::vector<GLuint> CubeIndices = {
     4, 1, 0,
 };
 
-void GeneratePyramid(Object3d& Object);
+void GeneratePlane(Object3d& Object);
 void GenerateCube(Object3d& Object);
 
 int main() {
@@ -88,32 +63,31 @@ int main() {
     // Create a window and window hint
     OpenGLWindow Window;
     Window.WindowHint();
+    
     Window.CreateWindow(Width, Height, "Test", nullptr, nullptr);
    
     Window.LoadGlad();
     glfwSwapInterval(1);
     
-    Mesh PyramidMesh{&PyramidVertices, &PyramidIndices};
-    Object3d Pyramid{&PyramidMesh};
-    GeneratePyramid(Pyramid);
+    Mesh PlaneMesh{&PlaneVertices, &PlaneIndices};
+    Object3d Plane{&PlaneMesh};
+    GeneratePlane(Plane);
     
     Mesh CubeMesh{&CubeVertices, &CubeIndices};
     Object3d Cube{&CubeMesh};
     GenerateCube(Cube);
     
+    glm::vec4 AmbientLightColor = glm::vec4(1.0f, 1.0f, 1.0f, 1.0f);
     glm::vec4 LightColor = glm::vec4(1.0f, 1.0f, 1.0f, 1.0f);
-    float LightStrength = 0.25f;
+    float LightStrength = 1.0f;
     
     Camera Cam(Width, Height, glm::vec3(0.0f, 0.0f, 2.0f));
     
-    Pyramid.SetUniform("LightColor", [&LightColor, &LightStrength](GLint Location){ glUniform4f(Location, LightColor.r * LightStrength, LightColor.g * LightStrength, LightColor.b * LightStrength, LightColor.a * LightStrength); });
-    Pyramid.SetUniform("LightPosition", [&Cube](GLint Location){ glUniform3f(Location, Cube.Position.x, Cube.Position.y, Cube.Position.z);} );
-    Pyramid.SetUniform("CameraPosition", [&Cam](GLint Location){ glUniform3f(Location, Cam.Position.x, Cam.Position.y, Cam.Position.z);} );
-    Pyramid.SetUniform("Ambient", [](GLint Location){ glUniform1f(Location, 0.5f);} );
-    Pyramid.SetUniform("AmbientLightColor", [&LightColor](GLint Location){ glUniform4f(Location, LightColor.r / 2, LightColor.g / 2, LightColor.b / 2, LightColor.a / 2);} );
-    Pyramid.SetUniform("Aspect", [&Window](GLint Location){ glUniform1f(Location, Window.Aspect); });
-    
-    Pyramid.Position.y = -0.5;
+    Plane.SetUniform("LightColor", [&LightColor, &LightStrength](GLint Location){ glUniform4f(Location, LightColor.r * LightStrength, LightColor.g * LightStrength, LightColor.b * LightStrength, LightColor.a * LightStrength); });
+    Plane.SetUniform("LightPosition", [&Cube](GLint Location){ glUniform3f(Location, Cube.Position.x, Cube.Position.y, Cube.Position.z);} );
+    Plane.SetUniform("CameraPosition", [&Cam](GLint Location){ glUniform3f(Location, Cam.Position.x, Cam.Position.y, Cam.Position.z);} );
+    Plane.SetUniform("Ambient", [](GLint Location){ glUniform1f(Location, 0.0f);} );
+    Plane.SetUniform("Aspect", [&Window](GLint Location){ glUniform1f(Location, Window.Aspect); });
     
     Cube.SetUniform("Color", [&LightColor](GLint Location){ glUniform4f(Location, LightColor.r, LightColor.g, LightColor.b, LightColor.a); });
     Cube.SetUniform("Aspect", [&Window](GLint Location){ glUniform1f(Location, Window.Aspect); });
@@ -121,8 +95,8 @@ int main() {
     // Render Loop
     glEnable(GL_CULL_FACE);
     while (!glfwWindowShouldClose(Window.Window)) {
-        Cube.Position.x = cos(glfwGetTime());
-        Cube.Position.y = sin(glfwGetTime());
+        // Cube.Position.x = cosf(static_cast<GLfloat>(glfwGetTime()));
+        // Cube.Position.z = sinf(static_cast<GLfloat>(glfwGetTime()));
         
         // Set the color of the window
         Window.SetColor(0.0f, 0.1f, 0.25f, 1.0f);
@@ -130,8 +104,8 @@ int main() {
         Cam.UpdateMatrix(45.0f, 0.1f, 100.0f);
         Cam.HandleInputs(Window.Window);
         
-        Pyramid.Update(Cam);
-        Pyramid.Render(GL_TRIANGLES);
+        Plane.Update(Cam);
+        Plane.Render(GL_TRIANGLES);
         
         Cube.Update(Cam);
         Cube.Render(GL_TRIANGLES);
@@ -144,7 +118,7 @@ int main() {
     }
     
     // Destroy objects
-    Pyramid.DestroyObject();
+    Plane.DestroyObject();
     Cube.DestroyObject();
     Window.DestroyWindow();
     
@@ -154,8 +128,8 @@ int main() {
     return 0;
 }
 
-void GeneratePyramid(Object3d& Object) {
-    Object.CreateShader("src/Shaders/Lighting/TextureLighting3dVertexShader.vert", "src/Shaders/Lighting/TextureLighting3dFragmentShader.frag");
+void GeneratePlane(Object3d& Object) {
+    Object.CreateShader("src/Shaders/Lighting/TextureLightingVertexShader.vert", "src/Shaders/Lighting/TextureLightingFragmentShader.frag");
     
     // Link Attributes
     Object.LinkAttrib(0, 3, GL_FLOAT, 8 * sizeof(float), (void*)0);
@@ -165,10 +139,18 @@ void GeneratePyramid(Object3d& Object) {
     // Unbind the object
     Object.Unbind();
     
-    Object.CreateTexture("Resources/Textures/File.png", GL_TEXTURE0);
+    Object.CreateTexture("Resources/Textures/planks.png", GL_TEXTURE0);
     
+    float OuterCosineValue = cosf((float)3.1415926535 / (float)2);
+    float InnerCosineValue = cosf((float)3.1415926535 / (float)4);
+    
+    std::cout << OuterCosineValue << ", " << InnerCosineValue;
+    
+    Object.SetUniform("OuterCone", [OuterCosineValue](GLint Location){ glUniform1f(Location, OuterCosineValue); });
+    Object.SetUniform("InnerCone", [InnerCosineValue](GLint Location){ glUniform1f(Location, InnerCosineValue); });
     Object.SetUniform("Tex0", [](GLint Location){ glUniform1i(Location, 0); });
-    Object.SetUniform("Scale", [](GLint Location){ glUniform1f(Location, 0.75f); });
+    Object.SetUniform("Scale", [](GLint Location){ glUniform1f(Location, 1.0f); });
+    Object.SetUniform("LightingFunction", [](GLint Location){ glUniform1i(Location, 3); });
 }
 
 void GenerateCube(Object3d& Object) {
@@ -180,7 +162,7 @@ void GenerateCube(Object3d& Object) {
     // Unbind the object
     Object.Unbind();
     
-    Object.SetUniform("Scale", [](GLint Location){ glUniform1f(Location, 0.25f); });
+    Object.SetUniform("Scale", [](GLint Location){ glUniform1f(Location, 0.1f); });
     
-    Object.Position = Vector3d(0.0f, 1.5f, 0.0f);
+    Object.Position = Vector3d(0.0f, 0.5f, 0.0f);
 }

@@ -5,7 +5,7 @@ function BuildOpenGL {
     
     $Initializers = Get-ChildItem -Path "src\Initializers" -Filter *.cpp -Recurse |
                     ForEach-Object { $_.FullName }
-
+    
     g++ -std=c++20 main.cpp $Initializers glad.c -Iinclude -lglfw3 -lopengl32 -lgdi32 -luser32 -o Main.exe
     
     .\Main.exe
@@ -18,7 +18,7 @@ function BuildOpenGLAndProfile {
     
     $Initializers = Get-ChildItem -Path "src\Initializers" -Filter *.cpp -Recurse |
                     ForEach-Object { $_.FullName }
-
+    
     g++ -std=c++20 -pg main.cpp $Initializers glad.c -Iinclude -lglfw3 -lopengl32 -lgdi32 -luser32 -o Main.exe
     
     .\Main.exe

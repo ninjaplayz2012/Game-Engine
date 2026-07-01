@@ -45,11 +45,11 @@ struct Mesh {
 class BaseObject {
     public:
         Shader ShaderProgram;
-        Texture ObjectTexture;
+        std::vector<Texture> ObjectTextures;
         
         virtual ~BaseObject() = default; // Critical for safe inheritance cleanup
         
-        void CreateTexture(const char* FilePath, GLuint TexturePosition, int DesiredChannels = STBI_rgb_alpha);
+        void CreateTexture(const char* FilePath, GLuint TexturePosition, int DesiredChannels = STBI_rgb_alpha, GLenum ColorType = GL_RGBA);
         void SetUniform(const char *Name, std::function<void(GLint)> setter);
     protected:
         std::vector<Uniform> UniformIds = {}; // Shared nicely by children
@@ -78,6 +78,7 @@ class Object3d : public BaseObject {
     public:
         Vector3d Position;
         Mesh<Vector3d> *ObjectMesh;
+        glm::mat4 ModelMatrix = glm::mat4(1.0f);
         
         Object3d(Mesh<Vector3d> *ObjectMesh) : ObjectMesh(ObjectMesh) {}
         Object3d() : BaseObject() {}
@@ -92,8 +93,6 @@ class Object3d : public BaseObject {
         void Update(Camera &Cam);
         void Render(GLenum DrawType);
         void DestroyObject();
-    private:
-        glm::mat4 ModelMatrix = glm::mat4(1.0f);
 };
 
 #endif

@@ -1,19 +1,21 @@
 #include "Headers/TextureClass.hpp"
 
-Texture::Texture(GLenum TextureType, GLenum TexturePosition, char *Path, const int DesiredChannels, bool FlipVertically) {
+Texture::Texture(GLenum TextureType, GLenum TexturePosition, const char *Path, const int DesiredChannels, bool FlipVertically) {
     stbi_set_flip_vertically_on_load(FlipVertically);
     Bytes = stbi_load(Path, &ImgWidth, &ImgHeight, &NumberColorChannels, DesiredChannels);
     
+    Position = TexturePosition;
     glGenTextures(1, &ID);
     glActiveTexture(TexturePosition);
     
     Created = true;
 }
 
-void Texture::Create(GLenum TextureType, GLenum TexturePosition, char *Path, const int DesiredChannels, bool FlipVertically) {
+void Texture::Create(GLenum TextureType, GLenum TexturePosition, const char *Path, const int DesiredChannels, bool FlipVertically) {
     stbi_set_flip_vertically_on_load(FlipVertically);
     Bytes = stbi_load(Path, &ImgWidth, &ImgHeight, &NumberColorChannels, DesiredChannels);
     
+    Position = TexturePosition;
     glGenTextures(1, &ID);
     glActiveTexture(TexturePosition);
     

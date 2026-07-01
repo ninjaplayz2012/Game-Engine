@@ -1,17 +1,19 @@
 #include "Headers/Object.hpp"
 
-void BaseObject::CreateTexture(const char* FilePath, GLuint TexturePosition, int DesiredChannels) {
-    ObjectTexture.Create(GL_TEXTURE_2D, TexturePosition, (char*)FilePath, DesiredChannels, true);
-    ObjectTexture.Bind(GL_TEXTURE_2D);
+void BaseObject::CreateTexture(const char* FilePath, GLuint TexturePosition, int DesiredChannels, GLenum ColorType) {
+    ObjectTextures.emplace_back(GL_TEXTURE_2D, TexturePosition, FilePath, DesiredChannels, true);
     
-    ObjectTexture.SetParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
-    ObjectTexture.SetParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
-    ObjectTexture.SetParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
-    ObjectTexture.SetParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
+    auto& Texture = ObjectTextures.back();
+    Texture.Bind(GL_TEXTURE_2D);
     
-    ObjectTexture.GenImage2d(GL_TEXTURE_2D, 0, GL_RGBA, 0, GL_RGBA);
+    Texture.SetParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+    Texture.SetParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+    Texture.SetParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
+    Texture.SetParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
     
-    ObjectTexture.Unbind();
+    Texture.GenImage2d(GL_TEXTURE_2D, 0, ColorType, 0, ColorType);
+    
+    Texture.Unbind();
 }
 
 void BaseObject::SetUniform(const char *Name, std::function<void(GLint)> setter) {
@@ -24,7 +26,6 @@ Shader *Object2d::CreateShader(const char* VertexShader, const char* FragmentSha
     std::vector<GLfloat> &VertexArray = ObjectMesh->VertexArray;
     
     Position = Vector2d(0.0f, 0.0f);
-    int Size = Vertices->size();
     
     int TotalFloats = 0;
     for (Vector2d& v : *Vertices) {
@@ -93,16 +94,17 @@ void Object2d::Update() {
         Uni.Set();
     }
     
-    if (ObjectTexture.Created) {
-        ObjectTexture.Bind(GL_TEXTURE_2D);
+    for (Texture &Texture : ObjectTextures) {
+        glActiveTexture(Texture.Position);
+        Texture.Bind(GL_TEXTURE_2D);
     }
 }
 
 void Object2d::Render(GLenum DrawType) {
     if (ObjectMesh->EBO.ID) {
-        glDrawElements(DrawType, ObjectMesh->Indices->size(), GL_UNSIGNED_INT, 0);
+        glDrawElements(DrawType, static_cast<GLsizei>(ObjectMesh->Indices->size()), GL_UNSIGNED_INT, 0);
     } else {
-        glDrawArrays(DrawType, 0, ObjectMesh->Vertices->size());
+        glDrawArrays(DrawType, 0, static_cast<GLsizei>(ObjectMesh->Vertices->size()));
     }
     
     Unbind();
@@ -120,15 +122,12 @@ Shader *Object3d::CreateShader(const char* VertexShader, const char* FragmentSha
     std::vector<Vector3d> *Vertices = ObjectMesh->Vertices;
     std::vector<GLfloat> &VertexArray = ObjectMesh->VertexArray;
     
-    // REMOVED: Position = Vector3d(0.0f, 0.0f, 0.0f); <-- Do not overwrite local object positions!
-    int Size = Vertices->size();
-    
     int TotalFloats = 0;
     for (Vector3d& v : *Vertices) {
-        TotalFloats += 3; // Positions
+        TotalFloats += 3;
         if (v.HasColor)  TotalFloats += 4;
         if (v.HasTex)    TotalFloats += 2;
-        if (v.HasNormal) TotalFloats += 3; // ADD THIS: Account for normal floats
+        if (v.HasNormal) TotalFloats += 3;
     }
     VertexArray.resize(TotalFloats);
     
@@ -196,26 +195,24 @@ void Object3d::Update(Camera &Cam) {
     ShaderProgram.Activate();
     Bind();
     
-    for (Uniform &Uni: UniformIds) {
+    for (Uniform &Uni : UniformIds) {
         Uni.Set();
     }
     
-    if (ObjectTexture.Created) {
-        glActiveTexture(GL_TEXTURE0);
-        ObjectTexture.Bind(GL_TEXTURE_2D);
+    for (Texture &Texture : ObjectTextures) {
+        glActiveTexture(Texture.Position);
+        Texture.Bind(GL_TEXTURE_2D);
     }
     
     Cam.HandleMatrix(ShaderProgram, "CameraMatrix");
-    
-    glm::mat4 ModelMatrix = glm::mat4(1.0f);
     glUniformMatrix4fv(glGetUniformLocation(ShaderProgram.ID, "ModelMatrix"), 1, GL_FALSE, glm::value_ptr(ModelMatrix));
 }
 
 void Object3d::Render(GLenum DrawType) {
     if (ObjectMesh->EBO.ID) {
-        glDrawElements(DrawType, ObjectMesh->Indices->size(), GL_UNSIGNED_INT, 0);
+        glDrawElements(DrawType, static_cast<GLsizei>(ObjectMesh->Indices->size()), GL_UNSIGNED_INT, 0);
     } else {
-        glDrawArrays(DrawType, 0, ObjectMesh->Vertices->size());
+        glDrawArrays(DrawType, 0, static_cast<GLsizei>(ObjectMesh->Vertices->size()));
     }
     
     Unbind();

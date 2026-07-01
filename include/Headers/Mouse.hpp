@@ -63,8 +63,8 @@ class Mouse {
             double MouseX, MouseY;
             glfwGetCursorPos(Window->Window, &MouseX, &MouseY);
             
-            double x = (MouseX / WindowWidth)  * 2.0 - 1.0;
-            double y = (MouseY / WindowHeight) * 2.0 - 1.0;
+            float x = (static_cast<float>(MouseX) / (float)WindowWidth)  * 2.0f - 1.0f;
+            float y = (static_cast<float>(MouseY) / (float)WindowHeight) * 2.0f - 1.0f;
             return Vector2d(x, -y);
         }
     

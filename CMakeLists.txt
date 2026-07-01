@@ -17,10 +17,15 @@ target_compile_definitions(MainApp PRIVATE GLFW_INCLUDE_NONE)
 target_include_directories(MainApp PRIVATE include Include)
 
 link_directories(${CMAKE_SOURCE_DIR}/include) 
+target_link_directories(MainApp PRIVATE "${CMAKE_SOURCE_DIR}/lib")
 
 target_link_libraries(MainApp PRIVATE 
-    glfw3
+    glfw3.lib
     opengl32
     gdi32
     user32
 )
+
+if(MSVC)
+    target_link_options(MainApp PRIVATE "/NODEFAULTLIB:MSVCRT")
+endif()

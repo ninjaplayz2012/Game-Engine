@@ -1,0 +1,1 @@
+  -L"C:/Users/cleon/OneDrive/Documents/Coding/Cs/C++/Projects/Game-Engine/lib"  -lglfw3 -lopengl32 -lgdi32 -luser32 -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32 

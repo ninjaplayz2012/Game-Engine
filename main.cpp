@@ -95,8 +95,8 @@ int main() {
     // Render Loop
     glEnable(GL_CULL_FACE);
     while (!glfwWindowShouldClose(Window.Window)) {
-        // Cube.Position.x = cosf(static_cast<GLfloat>(glfwGetTime()));
-        // Cube.Position.z = sinf(static_cast<GLfloat>(glfwGetTime()));
+        Cube.Position.x = cosf(static_cast<GLfloat>(glfwGetTime())) / 2.0f;
+        Cube.Position.z = sinf(static_cast<GLfloat>(glfwGetTime())) / 2.0f;
         
         // Set the color of the window
         Window.SetColor(0.0f, 0.1f, 0.25f, 1.0f);
@@ -140,17 +140,14 @@ void GeneratePlane(Object3d& Object) {
     Object.Unbind();
     
     Object.CreateTexture("Resources/Textures/planks.png", GL_TEXTURE0);
+    Object.CreateTexture("Resources/Textures/planksSpec.png", GL_TEXTURE1);
     
-    float OuterCosineValue = cosf((float)3.1415926535 / (float)2);
-    float InnerCosineValue = cosf((float)3.1415926535 / (float)4);
-    
-    std::cout << OuterCosineValue << ", " << InnerCosineValue;
-    
-    Object.SetUniform("OuterCone", [OuterCosineValue](GLint Location){ glUniform1f(Location, OuterCosineValue); });
-    Object.SetUniform("InnerCone", [InnerCosineValue](GLint Location){ glUniform1f(Location, InnerCosineValue); });
+    Object.SetUniform("A", [](GLint Location){ glUniform1f(Location, 0.05f); });
+    Object.SetUniform("B", [](GLint Location){ glUniform1f(Location, 0.01f); });
     Object.SetUniform("Tex0", [](GLint Location){ glUniform1i(Location, 0); });
+    // Object.SetUniform("SpecularMap", [](GLint Location){ glUniform1i(Location, 1); });
     Object.SetUniform("Scale", [](GLint Location){ glUniform1f(Location, 1.0f); });
-    Object.SetUniform("LightingFunction", [](GLint Location){ glUniform1i(Location, 3); });
+    Object.SetUniform("LightingFunction", [](GLint Location){ glUniform1i(Location, 1); });
 }
 
 void GenerateCube(Object3d& Object) {
